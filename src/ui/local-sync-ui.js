@@ -105,6 +105,22 @@ function bindLocalSync() {
     node.type='button';node.className='btn '+style;node.textContent=label;
     node.onclick=()=>run(action);return node;
   }
+  // Device card: icon, name with online dot, direction/address/data chips, actions; replaces stacked sentences.
+  function deviceCard(name,{online,host,direction,groups,status,hint,kind}){
+    const card=document.createElement('div');card.className='local-sync-device';if(online)card.dataset.online='';
+    const icon=document.createElement('span');icon.className='local-sync-device-icon';icon.setAttribute('aria-hidden','true');
+    icon.innerHTML=kind==='desktop'?'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>':'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>';
+    const title=document.createElement('p');title.className='local-sync-device-name';title.textContent=name;
+    const meta=document.createElement('p');meta.className='local-sync-device-meta';
+    const chip=(text,kindName,ltr)=>{const c=document.createElement('span');c.className='local-sync-chip';if(kindName)c.dataset.kind=kindName;if(ltr)c.dir='ltr';c.textContent=text;meta.append(c);};
+    if(direction)chip(direction,'direction');
+    if(host)chip(host,'host',true);
+    if(status)chip(status,'status');
+    for(const group of groups||[])chip(group);
+    card.append(icon,title,meta);
+    if(hint){const h=document.createElement('p');h.className='local-sync-device-hint';h.textContent=hint;card.append(h);}
+    return card;
+  }
   function note(text){
     const p=document.createElement('p');p.textContent=text;return p;
   }
@@ -257,7 +273,8 @@ function bindLocalSync() {
       },'btn-danger'));
       if(peer.conflicts?.some(group=>group!=='location'&&!peer.details?.some(item=>item.group===group)))
         row.append(note('تعذر دمج هذه المجموعة. راجع عدد العناصر والتذكيرات المتطابقة ثم أعد المزامنة.'));
-      row.append(note(mobile?peer.host:'الهاتف المرتبط'),note(details),note(summary),actions);
+      const card=deviceCard(mobile?window.mihrabLocale.localize('الحاسوب'):window.mihrabLocale.localize('الهاتف المرتبط'),{kind:mobile?'desktop':'phone',online:mobile?!!peer.last:state.online,host:mobile?peer.host:state.host,direction:directions[peer.link.direction],groups:peer.link.groups.map(group=>labels[group]),status:summary});
+      card.append(actions);row.append(card);
       if(!mobile)row.append(note('يمكن تعديل اتجاه الاتصال والبيانات من الهاتف المرتبط.'));
       deviceList.append(row);
     }

@@ -9,7 +9,7 @@
 <link href="./styles/structural.css" rel="stylesheet"/>
 <link href="./style.css" rel="stylesheet"/>
 <link href="./styles/mobile.css" rel="stylesheet"/>
-<link rel="stylesheet" href="./release101.css"><link rel="stylesheet" href="./quran-reader.css"></head>
+<link rel="stylesheet" href="./release101.css"><link rel="stylesheet" href="./quran-reader.css"><link rel="stylesheet" href="./settings-refresh.css"></head>
 <body data-navigation="dock"><div id="app-boot" role="status" aria-live="polite"><div class="boot-brand"><img class="boot-logo" src="./assets/app-icon.png" alt="" width="106" height="106"><p class="boot-name"><!--i18n:ui.f54552d733efa914-->محراب</p><p class="boot-status" id="boot-status"><!--i18n:ui.f83b3d2aeacd64b4-->جارٍ تهيئة التطبيق…</p><button id="boot-retry" class="boot-retry" type="button" hidden><!--i18n:action.retry-->إعادة المحاولة</button></div><div class="boot-progress" role="progressbar" aria-label="جارٍ تحميل التطبيق"></div></div><script src="./webview-compat.js"></script><script src="./boot.js"></script>
 <div class="app-shell" data-navigation="dock">
 <!-- Sidebar. -->
@@ -462,7 +462,6 @@
           <article class="card-panel local-sync-panel">
             <header class="card-header"><h3 class="card-title"><!--i18n:ui.b2c38150cafe50fc-->ربط الأجهزة محلياً</h3></header>
             <p><!--i18n:ui.7a33bd6d1a2f0b2b-->اتصل بالشبكة المحلية نفسها على الجهازين. يرسل الهاتف الموقع إلى الحاسوب عند اختيار مشاركته.</p>
-            <p><!--i18n:ui.cd1616a955ce3b40-->بيانات الاستهلاك والتخزين وأذونات النظام تبقى خاصة بكل جهاز.</p>
             <div data-sync-content></div><p data-sync-message role="status"></p>
           </article>
         </div><div id="data-settings-section-panel-other" class="settings-section-panel" role="tabpanel" aria-labelledby="data-settings-section-other" hidden><article class="card-panel" id="automatic-settings"><h3 class="card-title"><!--i18n:ui.17a9f38e22b66720-->أخرى</h3><p><!--i18n:ui.dfd6b3bdd0ac4315-->تحكّم بالعمليات التلقائية. يمكنك ضبط المنطقة يدوياً من صفحة المواقيت.</p><label class="settings-switch"><span><!--i18n:ui.503b632335462523-->التحقق من مواقيت الصلاة تلقائياً كل يوم</span><input id="auto-prayer-verification" role="switch" type="checkbox" role="switch" checked></label><p class="resource-note"><!--i18n:ui.646c49c70762a72e-->تُحفظ مواقيت كل يوم لمنطقتك، ويُستكمل التحقق عند توفر الإنترنت وفق إعدادات الشبكة.</p><label data-requires-gps class="settings-switch"><span><!--i18n:ui.80daa1753453f5c3-->تحديث الموقع تلقائياً أثناء استخدام التطبيق</span><input id="location-auto-update" role="switch" type="checkbox" role="switch"></label><p class="settings-status" id="automatic-settings-status" role="status"></p></article></div><div aria-labelledby="data-settings-section-report" class="settings-section-panel" hidden="" id="data-settings-section-panel-report" role="tabpanel"><article class="card-panel bug-report-panel"><header class="card-header"><div><h3 class="card-title"><!--i18n:feedback.heading-->الإبلاغ عن خطأ أو إرسال ملاحظات</h3><p><!--i18n:report.review-->اكتب ما حدث وراجع المعلومات التي تريد مشاركتها.</p></div></header><form id="bug-report-form">
@@ -842,7 +841,7 @@
 <script src="./report-taxonomy.js"></script><script src="./bug-report.js"></script>
 <script src="./final-polish.js"></script>
 <script src="./hadith-preview.js"></script>
-<script src="./mobile-interactions.js"></script><script src="./adhkar-data.js"></script><script src="./adhkar-ui.js"></script><script src="./lessons-ui.js"></script><script src="./custom-reminder-ui.js"></script><script src="./assets/vendor/jsQR.js"></script><script src="./local-sync-ui.js"></script><script src="./interface-language.js"></script><script src="./renderer.js"></script>
+<script src="./mobile-interactions.js"></script><script src="./adhkar-data.js"></script><script src="./adhkar-ui.js"></script><script src="./lessons-ui.js"></script><script src="./custom-reminder-ui.js"></script><script src="./assets/vendor/jsQR.js"></script><script src="./local-sync-ui.js"></script><script src="./settings-refresh.js"></script><script src="./interface-language.js"></script><script src="./renderer.js"></script>
 <dialog id="channel-directory" class="location-confirm-dialog release-dialog" aria-labelledby="channel-directory-title">
   <header><h3 id="channel-directory-title"><!--i18n:lessons.suggestedChannels-->قنوات مقترحة</h3><form method="dialog"><button class="btn btn-secondary"><!--i18n:action.close-->إغلاق</button></form></header>
   <input id="channel-directory-query" class="input-field" type="search" aria-label="بحث في القنوات" placeholder="ابحث عن قناة">

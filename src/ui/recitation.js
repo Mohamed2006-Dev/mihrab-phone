@@ -317,6 +317,22 @@
       '<div class="recitation-assistant-messages" role="log" aria-live="polite" aria-relevant="additions text"><div class="recitation-assistant-empty">' + assistantIcon() + '<strong></strong><p></p><div class="nabra-quick-actions"></div></div></div>' +
       '<form class="recitation-assistant-compose"><div class="recitation-assistant-input"><textarea rows="2" maxlength="2000" dir="auto"></textarea><button type="submit" disabled>' + svg('<path d="m12 19 0-14m-6 6 6-6 6 6"/>') + '</button></div><small></small><p class="recitation-assistant-notice" role="status" hidden></p></form>';
     editor.append(assistant);
+    // Editor and Nabra get separate pages in the drawer so neither is squeezed; a tab bar switches between them.
+    const pageTabs=document.createElement('div');pageTabs.className='recitation-editor-pages';pageTabs.setAttribute('role','tablist');
+    const pageTab=(page,icon)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.page=page;b.innerHTML=icon+'<span></span>';b.addEventListener('click',()=>setEditorPage(page));pageTabs.append(b);return b;};
+    const codeTab=pageTab('code',svg('<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2.5-11-3 14"/>'));
+    const nabraTab=pageTab('assistant',assistantIcon());
+    editor.querySelector(':scope > header').after(pageTabs);
+    const pageLabel=(key,ar,en)=>window.mihrabLocale?.has(key)?window.mihrabLocale.t(key):(document.documentElement.lang||'ar').startsWith('ar')?ar:en;
+    const labelEditorPages=()=>{codeTab.querySelector('span').textContent=pageLabel('recitation.page.editor','المحرر','Editor');nabraTab.querySelector('span').textContent=pageLabel('recitation.page.nabra','نبرة','Nabra');};
+    function setEditorPage(page){
+      editor.dataset.page=page;
+      for(const tab of [codeTab,nabraTab]){const on=tab.dataset.page===page;tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;}
+      if(page==='code')codeTab.classList.remove('has-update');
+    }
+    pageTabs.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const next=editor.dataset.page==='code'?'assistant':'code';setEditorPage(next);(next==='code'?codeTab:nabraTab).focus();}});
+    labelEditorPages();setEditorPage('code');
+    window.addEventListener('mihrab:interface-language-changed',labelEditorPages);document.addEventListener('mihrab:interface-language-changed',labelEditorPages);
     let emblemDelay, emblemFinish, previewFinish;
     function resetEmblemEntrance() {
       clearTimeout(emblemDelay);clearTimeout(emblemFinish);
@@ -354,7 +370,7 @@
     newConversation.className = 'recitation-assistant-new';
     newConversation.innerHTML = svg('<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20 11.5z"/><path d="M12 8v7M8.5 11.5h7"/>');
     assistant.querySelector('header').append(newConversation);
-    const assistantSettings=document.createElement('button');assistantSettings.type='button';assistantSettings.className='recitation-assistant-settings';assistantSettings.innerHTML=svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>');
+    const assistantSettings=document.createElement('button');assistantSettings.type='button';assistantSettings.className='recitation-assistant-settings';assistantSettings.innerHTML=svg('<path d="m10 3-.6 2.5-2 .9-2.3-.8-2 3.5 1.8 1.7v2.4L3.1 15l2 3.5 2.3-.8 2 .9.6 2.4h4l.6-2.4 2-.9 2.3.8 2-3.5-1.8-1.8v-2.4l1.8-1.7-2-3.5-2.3.8-2-.9L14 3z"/><circle cx="12" cy="12" r="3"/>');
     assistant.querySelector('header').insertBefore(assistantSettings,newConversation);
     window.createMihrabAssistantProviderSettings?.({host:editor,trigger:assistantSettings,onSaved:async()=>{cancelAssistantRequest(false);setAssistantGenerating(false);assistantHistory=[];assistantHistorySessionId=undefined;const status=await window.mihrabApi.getNabraStatus();assistantAvailable=!!status.available;assistantDiagnosticMode=!!status.diagnosticMode;syncAssistant();}});
 
@@ -2607,6 +2623,8 @@
     }
     form.addEventListener('change', sync);
     const codeInput = editor.querySelector('textarea');
+    // Code applied by Nabra while its page is shown: flag the editor tab instead of jumping away from the reply.
+    codeInput.addEventListener('input',()=>{if(editor.dataset.page==='assistant')codeTab.classList.add('has-update');});
     const codeMirror = editor.querySelector('.recitation-code pre');
     const suggestion = document.createElement('span');
     suggestion.className = 'recitation-suggestion';
@@ -3179,6 +3197,7 @@
       for (const detail of panels) detail.open = false;
       codeInput.value = ruleText;
       checkEditor();
+      setEditorPage('code');
       editor.showModal();
       startAssistantEntrance();
       codeInput.focus();

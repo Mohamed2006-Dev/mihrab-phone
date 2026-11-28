@@ -16,8 +16,8 @@ body {
 .masthead, main { width: min(100% - 2rem, 52rem); margin-inline: auto; }
 .masthead, .brand { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
 .masthead { justify-content: space-between; padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
-.brand { font-weight: 700; }
-.brand img { border-radius: .7rem; }
+.brand { font-weight: 700; font-size: 1.15rem; }
+.brand img { display: block; object-fit: contain; }
 .language-picker { position: relative; }
 .language-picker summary {
   display: flex;

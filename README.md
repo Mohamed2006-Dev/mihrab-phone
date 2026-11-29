@@ -1,174 +1,83 @@
-بسم الله الرحمن الرحيم
+<p align="center"><strong>English</strong> · <a href="README_AR.md">العربية</a></p>
 
-<p align="center"><img src="assets/showcase/banner.svg" alt="محراب — وقف عن جدي رحمه الله" width="100%"></p>
+<p align="center"><img src="assets/showcase/banner-en.svg" alt="Mihrab for Phone — A Waqf for the sake of Allah for Muslims worldwide" width="100%"></p>
 
-# محراب — وقف عن جدّي رحمه الله
+# Mihrab for Phone
 
-هذا المشروع وقف عن جدّي رحمه الله، رجاء أن يصله ثواب هذا العمل وأن ينفع الله به. خُصّص محراب لهذا الغرض إثر وفاته.
+Mihrab is a calm, offline-first Android companion for **prayer times, Qibla compass, Quran reading & memorization (Hafs and Warsh), Adhkar, authentic Hadiths, and distraction-free YouTube lessons**, featuring touch navigation, a home-screen widget, modern and traditional themes, and 7 interface languages.
 
-يساعد محراب على تقليل التشتيت والمحافظة على الفروض والسنن اليومية، وبناء نظام يومي نافع من الصلاة والقرآن والذكر والتعلّم. التطبيق أداة؛ والمنفعة تتحقق بإحسان استخدام الأدوات المتاحة.
+This project is dedicated as a **Waqf (ongoing charity) for the sake of Allah Almighty for Muslims worldwide** — free, ad-free, subscription-free, and requiring no account.
 
-# محراب للهاتف
+## Download
 
-محراب لتنظيم الصلاة وقراءة أوراد القرآن بحفص وورش ومتابعة الأذكار والأحاديث والدروس، مع التنقل باللمس وقوالب عصرية وتقليدية.
+- [Download Signed APK (`Mihrab-Phone-1.0.4.apk`)](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/download/v1.0.4/Mihrab-Phone-1.0.4.apk)
+- [Release Page & SHA-256 Checksums](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/tag/v1.0.4)
+- [All Releases](https://github.com/Mohamed2006-Dev/mihrab-phone/releases)
 
-صنعت هذا المشروع ليكون نافعاً ومتاحاً دون اشتراك أو إعلانات. يعمل محلياً، ولا يحتاج إلى حساب خاص بمحراب. وتبقى المواقيت المحسوبة والمواد المرفقة والتقدم في الأوراد متاحة دون إنترنت.
+## What's New in [1.0.4](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/tag/v1.0.4)
 
-## تحميل التطبيق
+### Recitation, Memorization & Repeat Scripting
+- **Full Recitation Player within Wird Bounds**: Choose start and end points by surah, page, rubʿ, hizb, juz, or ayah, with ±5s seek, speed control, and persistent playback controls.
+- **Flexible & Automatic Repetition**: Repeat passages or individual ayahs with configurable pauses, plus automatic ayah-length repetition with an explicit cap.
+- **Repeat Command Language & Editor**: Dedicated syntax-highlighted script editor with autocomplete suggestions, saved presets («My Presets»), and a mobile-friendly interactive guide.
+- **Upgraded Download Manager & Smaller App Size (~36 MB)**: Displays all 114 surahs individually for Hafs and Warsh with instant search by name or number, filter tabs (`All` / `On this device` / `To download`), and on-demand audio downloads.
 
-الإصدار 1.0.3 متاح للتثبيت والمراجعة. يُرحّب ببلاغات الأخطاء والملاحظات.
+### Nabra Assistant
+- Interactive assistant for building customizable memorization & revision plans and converting them directly into repeat scripts, with voice dictation support.
+- Local prayer-time queries and Tajweed rule lookups (Hafs) powered directly by Mihrab's built-in engines.
+- Supports local or OpenAI-compatible external providers with encrypted key storage.
 
-- [تحميل APK موقّع — Android Release](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/download/v1.0.3/Mihrab-Phone-1.0.3.apk)
-- [صفحة الإصدار وبصمات التحقق](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/tag/v1.0.3)
-- [جميع الإصدارات](https://github.com/Mohamed2006-Dev/mihrab-phone/releases)
+### Prayer Engine, Qibla, Mushaf, Local Sync & Settings
+- **Local Prayer-Time Engine & Qibla Compass**: Local solar calculation and regional calibration for accurate prayer times and alerts, plus a smoother sensor-aware Qibla compass.
+- **Mushaf & Reading Experience**: Compact mobile toolbars, searchable surah list, improved bookmarking, and refined Hafs & Warsh page layouts.
+- **Local Sync & Settings**: Organized pairing UI with optional precise location sharing, section-based mobile settings hub, updated brand icons, lesson channel manager, and 7-language localization (`ar`, `en`, `fr`, `tr`, `id`, `ur`, `bn`).
 
-تُثبّت نسخة التجربة من ملف APK على جهاز Android متوافق. إذا رفض النظام تحديث نسخة موجودة بسبب اختلاف التوقيع، فاستخدم نسخة تحمل التوقيع نفسه؛ إزالة التطبيق قد تؤدي إلى فقد بياناته المحلية.
-
-## ماذا يقدم محراب؟
-
-- مواقيت الصلاة بحسب المنطقة وطريقة الحساب، مع حساب محلي والتحقق اليومي عبر الإنترنت وفق إعداداتك، وحفظ مواقيت اليوم للمنطقة.
-- تحديد موقع الهاتف بإذنك، أو اختيار المدينة والإحداثيات يدوياً دون منح صلاحية الموقع، مع التحكم بالتحديث التلقائي.
-- الأذان والتنبيهات، مع تخصيص كل صلاة والجمعة وأوقات التذكير.
-- ورد قراءة مستقل عن ورد الحفظ والمراجعة، مع حفظ التقدم ودعم روايتي حفص وورش وتكبير النص ضمن حدود مناسبة.
-- أحاديث وشروح من موسوعة الأحاديث النبوية HadeethEnc، مع معلومات التوثيق والبحث في المكتبة وإمكانية نسخ الحديث وحفظه كصورة.
-- اقتراح مقاطع من قنوات يوتيوب التي تختارها، وفتح المقطع للمشاهدة، مع التحكم بإشعارات الدروس.
-- ويدجت للشاشة الرئيسية يعرض الصلاة والوقت المتبقي أو المنقضي، اعتماداً على جدول المواقيت المحفوظ.
-- خيارات للمظهر وحجم النصوص والأداء، وأدوات للاطلاع على التخزين واستهلاك الإنترنت والتحكم باتصال الخدمات.
-
-يمكنك مراجعة المدينة والمنطقة الزمنية وطريقة الحساب من إعدادات المنطقة. عند عدم منح إذن الموقع يظل الضبط اليدوي متاحاً، وقد يؤثر عدم تحديث المنطقة عند الانتقال على دقة المواقيت. يتيح قسم «أخرى» التحكم بالعمليات التلقائية. وقد يختلف عرض الرسم القرآني على بعض الشاشات؛ يسعدني تلقي بلاغ واضح إن وجدت خطأ.
-
-## ما الجديد في [1.0.4](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/tag/v1.0.4)
-
-### الاستماع والحفظ والمراجعة ولغة التكرار
-- **مشغّل تلاوة متكامل ضمن حدود الورد**: اختيار البداية والنهاية بالسورة أو الصفحة أو الربع أو الحزب أو الجزء أو الآية، مع التقديم والتأخير 5 ثوانٍ، والتحكم بالسرعة، والفصل بين إعداد مجال الاستماع وأدوات التشغيل.
-- **تكرار مرن وتلقائي**: تكرار المقطع والآيات مع فواصل زمنية، وتكرار تلقائي بحسب طول الآية بسقف صريح مستقل عن عدد دورات المقطع.
-- **لغة أوامر التكرار ومحررها المخصّص**: دعم النطاقات والبلوكات والأولويات و`clip` و`each` و`use global;`، مع محرر كود ملوّن بأرقام أسطر وإكمال تلقائي واقتراحات قابلة للنقر ولوحة «قوالبي» ودليل تفاعلي يناسب شاشة الهاتف.
-- **مدير تحميل تلاوات مطوّر وحجم تطبيق أصغر**: عرض جميع السور الـ 114 منفردة لروايتي حفص وورش مع بحث مباشر باسم السورة أو رقمها وتصفية (`الكل` / `على الجهاز` / `للتحميل`)، وإزالة الحزم الصوتية المدمجة لتقليص حجم التطبيق إلى نحو 36 MB مع تحميل السور عند الحاجة.
-
-### مساعد «نبرة» الذكي
-- واجهة محادثة تفاعلية لتصميم خطط الحفظ والمراجعة وتحويلها مباشرةً إلى أوامر تكرار قابلة للمراجعة في المحرر، مع دعم الإملاء الصوتي.
-- الاستعلام عن مواقيت الصلاة وأحكام التجويد (لرواية حفص) مباشرةً من محركات التطبيق المحلية.
-- دعم الربط بالنماذج المحلية أو المزودين الخارجيين المتوافقين مع OpenAI، مع تخزين مشفّر وآمن لمفاتيح API.
-
-### المواقيت والقبلة والمصحف والمزامنة والإعدادات
-- **محرك مواقيت محلي جديد وبوصلة قبلة**: حساب شمسي محلي ومعايرة إقليمية أدق للمواقيت والتنبيهات، ونافذة قبلة ببوصلة أكثر سلاسة ومعايرة للمستشعر.
-- **المصحف وتجربة القراءة**: تنظيم الأشرطة للهاتف، وقائمة سور أوضح بالبحث، وتحسين حفظ الموضع وتخطيط صفحات حفص وورش.
-- **المزامنة المحلية**: تنظيم واجهة الاقتران وحالة الاتصال ومشاركة الموقع الدقيق بالإذن المناسب.
-- **الإعدادات والهوية والترجمة**: تنظيم إعدادات الهاتف كمركز أقسام، وتحديث الأيقونات والهوية البصرية، وإدارة قنوات الدروس، وترجمة شاملة للواجهة والويدجت وبطاقات الحديث باللغات السبع.
-
-## ما الجديد في [1.0.3](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/tag/v1.0.3)
-
-### الإضافات
-
-- أصبحت واجهة محراب متاحة بالعربية والإنجليزية والفرنسية والتركية والإندونيسية والبنغالية والأردية، مع اختيار اللغة من الإعدادات.
-- أضيفت ترجمة معاني القرآن بست لغات داخل المصحف مع رواية حفص عن عاصم.
-
-### التحسينات والإصلاحات
-
-- طُوّرت المزامنة المحلية بين الهاتف والحاسوب بإتاحة اختيار الجهاز المصدر في أول مزامنة وتحسين معالجة التعارض ورسائل عدم توافق البروتوكول.
-- أُعيد تنظيم الإبلاغ عن الأخطاء حسب النوع والقسم، مع تجهيز التفاصيل لـ Google Forms وGitHub.
-- حُسّن احتواء صفحات مصحف الورد وتسوية الأسطر وتجهيز الصفحات المجاورة، وأُصلح قصّ المحتوى في بعض اللغات.
-- خُفّفت مؤثرات الأذكار ورسوماتها في الوضع الاقتصادي، وضُبط اتجاه حركة التنقل وفق لغة الواجهة.
-- أُزيل حقل المحدّث من بطاقة الحديث الرئيسية.
-- حُسّن عرض أسماء القنوات وتخطيط أزرار التنقل بين دفعات الدروس.
-- خُفّفت المؤثرات في الوضع الاقتصادي، وحُسّن التخزين المؤقت وتقسيم أعمال الواجهة على دفعات.
-- أضيفت قوائم عائمة للمصحف وإجراءات الضغط المطوّل لحفظ الموضع وعرض الترجمة عند تفعيلها، وتحسّنت حركة السحب بين الصفحات.
-- عولج تكرار جدولة الإشعارات، وحُسّن حساب حجم التطبيق وبياناته.
-- يتكيف ظهور خيارات الربط والموقع والإشعارات مع قدرات الجهاز، وتُضمّن بدائل WebView محليًا للعمل دون اتصال.
-
-## ما الجديد في [1.0.2](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/tag/v1.0.2)
-
-- قراءة وردَي التلاوة والحفظ داخل مصحف يعمل دون اتصال بروايتي حفص وورش. يمكن حفظ موضع الآية وإتمام الورد من المصحف، مع تلوين التجويد لحفص.
-- اختيار السورة بالاسم، وضبط بداية الورد ومقداره، وعرض نطاقه على كامل الوحدة في شريط الموضع.
-- قوالب عصرية وتقليدية، مع ألوان وزخارف متمايزة في الوضعين النهاري والليلي.
-- عرض أوضح للأذكار والآيات، مع عدّاد تكرار وإعادة ضبط بتأكيد، وأيقونات مخصّصة ومسار تنقّل بين الأقسام.
-- السحب أفقيًا للتنقّل بين الأذكار وتقليب المصحف، وتوحيد أيقونات التنقّل مع نسخة ويندوز.
-
-## إضافات [1.0.1](https://github.com/Mohamed2006-Dev/mihrab-phone/releases/tag/v1.0.1)
-
-- قسم مستقل للأذكار مع عدّاد للتكرار وحفظ تقدّم الصباح والمساء.
-- تذكيرات مخصّصة للحديث والذكر والدروس، يوميًا أو على فترات.
-- دليل قنوات مصوّر وتصفية حسب التخصص.
-- ربط محلي بين الهاتف والحاسوب لمزامنة القنوات والتذكيرات وإعدادات الأوراد وتقدّمها حسب خيارات الربط، مع تحديث الواجهة عند وصول التغييرات.
-- معاينة ويدجت مواقيت الصلاة قبل إضافته إلى الشاشة الرئيسية.
-
-
-## هيكل المشروع
+## Project Structure
 
 ```text
 mihrab-phone/
-├── capacitor.config.json            # إعدادات Capacitor ومعرّف التطبيق (com.mihrab.mobile)
-├── package.json                     # إعدادات المشروع وسكربتات تجهيز الويب والمزامنة وفحص اللغات
-├── data/                            # البيانات المرجعية المحلية (المدن، بيانات المصحف، الأحاديث، القنوات)
-├── themes/                          # القوالب البصرية العصرية والتقليدية
-├── scripts/                         # تجهيز أصول الويب (prepare-web-assets.mjs) وفحص الترجمة
-├── docs/privacy/                    # سياسة الخصوصية متعددة اللغات (GitHub Pages)
-├── assets/showcase/banner.svg       # بانر المستودع
-├── android/                         # مشروع Android الأصلي (Gradle، الإضافات، الويدجت، الموارد)
+├── capacitor.config.json            # Capacitor config and Android package ID (com.mihrab.mobile)
+├── package.json                     # Project scripts (prepare:web, cap:sync, locales:check)
+├── data/                            # Local reference data (cities, Quran metadata, Hadiths, channels)
+├── themes/                          # Modern and traditional visual themes
+├── scripts/                         # Web asset preparation (prepare-web-assets.mjs) & locale checks
+├── docs/privacy/                    # Multilingual Privacy Policy (GitHub Pages)
+├── assets/showcase/                 # Repository banners (Arabic & English)
+├── android/                         # Native Android project (Gradle, Capacitor plugins, widget, resources)
 │   └── app/src/main/
-│       ├── java/com/mihrab/mobile/  # إضافات Capacitor الأصلية (المزامنة، البوصلة، الويدجت، الخزنة، الإملاء، LLM)
-│       ├── cpp/                     # الطبقة الأصلية (C++) لدعم النماذج المحلية
-│       └── res/                     # الأيقونات وشاشات البدء وتخطيط الويدجت وموارد اللغات السبع
+│       ├── java/com/mihrab/mobile/  # Native plugins (Sync, Compass, Widget, Vault, Speech, LLM)
+│       ├── cpp/                     # Native C++ layer for local LLM support
+│       └── res/                     # Launcher icons, splash screens, widget layouts, 7-language strings
 └── src/
-    ├── engines/                     # المحركات الأساسية (حساب المواقيت الشمسي والمعايرة، القرآن، الحديث، المزامنة، الأداء)
-    ├── platform/                    # طبقة الهاتف (واجهة API، الموقع، الشبكة، المزامنة المحلية للهاتف)
+    ├── engines/                     # Core engines (local solar prayer times, Quran, Hadith, sync, performance)
+    ├── platform/                    # Mobile platform layer (API bridge, location, network, phone sync)
     └── ui/
-        ├── index.html               # الهيكل الرئيسي للواجهة والنوافذ الحوارية
-        ├── renderer.js              # منطق الواجهة والتنقل
-        ├── quran-reader.js          # قارئ المصحف (حفص وورش) وحفظ الموضع وتلوين التجويد
-        ├── recitation.js            # مشغّل التلاوة ولغة أوامر التكرار والمحرر ومدير التحميلات
-        ├── recitation-catalog.js    # فهرس سور حفص وورش وتوقيت الآيات وروابط التحميل
-        ├── qibla.js / qibla.css     # نافذة بوصلة القبلة ومعايرة المستشعر
-        ├── nabra-*.js               # مساعد «نبرة» وسياق الورد والدليل التفاعلي وحواجز الحماية
-        ├── locales/                 # ملفات الترجمة باللغات السبع (ar, en, fr, tr, id, ur, bn)
-        └── assets/                  # الأيقونات والخطوط وتخطيطات صفحات المصحف والأصول الصوتية
+        ├── index.html               # Main UI layout and dialogs
+        ├── renderer.js              # UI controller and navigation
+        ├── quran-reader.js          # Offline Mushaf reader (Hafs & Warsh), bookmarks, and Tajweed
+        ├── recitation.js            # Recitation player, repeat DSL editor, and download manager
+        ├── recitation-catalog.js    # 114-surah catalog, ayah timings, and release audio URLs
+        ├── qibla.js / qibla.css     # Qibla compass dialog and sensor calibration
+        ├── nabra-*.js               # Nabra assistant, Wird context, interactive guide, and guardrails
+        ├── locales/                 # 7-language translation files (ar, en, fr, tr, id, ur, bn)
+        └── assets/                  # App icons, fonts, Mushaf page layouts, and alert audio
 ```
 
-## البيانات والخصوصية
+## Build from Source
 
-يحفظ محراب إعداداتك وتقدمك والمواد المخزنة على هاتفك. لا نستخدم حسابات سحابية لمزامنتها، ولا نضيف أدوات تتبع أو إعلانات.
-
-يُطلب إذن الموقع من Android عند الحاجة إليه؛ ويمكنك رفضه واختيار منطقتك يدوياً. يستخدم التطبيق خدمة موقع الجهاز لتحديد الإحداثيات، وقاعدة مدن محلية لتعيين المنطقة، ولا يعتمد على عنوان IP لتحديد مدينتك. التحديث التلقائي للموقع مرتبط بالسماح للنظام بالوصول إليه، بينما تحفظ اختيار التحقق التلقائي من المواقيت من الإعدادات.
-
-عند السماح بالإنترنت، يتصل التطبيق بمصادر الأحاديث والمواقيت وخلاصات يوتيوب وصورها. لهذه الخدمات سياساتها الخاصة، وقد تتلقى بيانات الاتصال مثل عنوان IP. يمكنك التحكم في الاتصالات من الإعدادات. عند منع الشبكة يستمر العمل المحلي، بينما تتوقف الخدمات التي تحتاج إلى جلب بيانات جديدة.
-
-يعتمد وصول الإشعارات على أذونات Android وإعدادات الجهاز المتعلقة بالتنبيهات والعمل في الخلفية. التبليغ عن الأخطاء اختياري: تراجع المسودة أولاً، ثم تكمل إرسالها بنفسك عبر المنصة التي تختارها. لا يرسل التطبيق سجلات جهازك تلقائياً.
-
-## تشغيل المشروع من المصدر
-
-تحتاج إلى Node.js وnpm وAndroid Studio مع Android SDK وJDK متوافقين مع إعدادات المشروع. من مجلد المشروع:
+Requires Node.js, npm, Android Studio (Android SDK), and JDK 21:
 
 ```sh
 npm ci
 npm run cap:sync
+cd android
+./gradlew assembleRelease
 ```
 
-افتح مجلد `android` في Android Studio، ثم اختر محاكياً أو جهاز Android متصلاً واضغط Run. ويمكن إنشاء نسخة اختبار من مجلد `android`:
+## License & Rights
 
-```sh
-# Windows
-gradlew.bat assembleDebug
+This project is released under the **[Mihrab Non-Commercial Islamic Waqf License](LICENSE)**:
 
-# macOS / Linux
-./gradlew assembleDebug
-```
-
-يوجد APK الناتج في `android/app/build/outputs/apk/debug/`. لإعادة تجهيز ملفات الواجهة وحدها استخدم `npm run prepare:web`، ثم أعد المزامنة قبل تشغيل التعديلات على Android.
-
-المحركات في `src/engines/`، والواجهة في `src/ui/`، وخدمات الهاتف في `src/platform/`، ومشروع Android في `android/`، والقوالب في `themes/`.
-
-حزمة المصدر تحتوي الملفات اللازمة للتطبيق وبياناته المرجعية، وتستبعد الإعدادات الشخصية والكاش ومخرجات البناء والاختبارات والسجلات المحلية ومفاتيح التوقيع. ملف `data/personal-data.json` في حزمة المراجعة نموذج فارغ لبيانات الدعم والتبليغ الاختيارية، وعدم تعبئته لا يمنع تشغيل الخدمات الأساسية. توقيع نسخة النشر يُجهّز محلياً ولا يُضمّن في حزمة المصدر.
-
-## الاستخدام والحقوق
-
-يمكنك قراءة الكود ودراسته وتعديله وإعادة توزيعه للاستخدام غير التجاري، وفق [شروط المشروع](LICENSE)، مع احترام الضوابط الشرعية وحقوق المصادر الخارجية. لا يلزم ذكر اسم المطور للكود الأصلي، لكن تبقى إشعارات وتراخيص المكتبات والخطوط والمحتوى الخارجي واجبة الاحترام. هذه شروط إتاحة مخصصة وليست رخصة مصدر مفتوح معتمدة تسمح بالاستخدام التجاري.
-
-الدعم الوارد من هذا المشروع سيُنفق بإذن الله في تطوير هذا المشروع بالخصوص ولن يخرج عن إطاره. الدعم اختياري ولا يشتري صاحبه ميزة أو محتوى؛ يبقى التطبيق متاحاً للجميع دون دفع. تظهر وسائل الدعم داخل نافذة «عن التطبيق» عندما تُجهّز بياناتها.
-
-الأحاديث وشروحها من [HadeethEnc](https://hadeethenc.com/ar)، وتوثيق موارد القرآن موجود في [ملف المصادر](data/quran-sources.md). تبقى المقاطع لأصحابها على يوتيوب، ولا يرفع محراب ملفاتها أو يملك محتواها.
-
-إن انتفعت بالمشروع، فأسأل الله أن يبارك لك فيه. وإن وجدت خللاً، فبلاغك أو مساهمتك في إصلاحه يساعدان على تحسينه.
-
-## نسخة الحاسوب
-
-يمكنك الاطلاع على [مستودع محراب للحاسوب](https://github.com/Mohamed2006-Dev/mihrab-app) وتحميل نسخته من صفحة إصداراته.
+- **Permitted (Strictly Non-Commercial)**: You may use, study, modify, and redistribute this project **only** for purposes that please Allah Almighty and **strictly non-commercial** purposes, **provided that you include a copy of the official `LICENSE` file from this repository and give clear attribution to the Mihrab project**.
+- **Strictly Prohibited**: **Any commercial use is strictly forbidden.** You may not use, bundle, or consume any of its code, assets, data, or files in any commercial or monetized project.
+- Third-party libraries, fonts, and external content remain subject to their own respective licenses.

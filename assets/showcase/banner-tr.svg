@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-label="Telefon İçin Mihrab — Dedem adına vakfedilmiştir">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-label="Telefon İçin Mihrab — Allah rızası için dünya genelindeki Müslümanlara vakfedilmiştir">
   <defs>
     <radialGradient id="bnBg" cx="22%" cy="50%" r="82%">
       <stop offset="0%" stop-color="#1E7B59"/>
@@ -148,7 +148,7 @@
   <g text-anchor="middle" direction="ltr">
     <text x="688" y="202" fill="#FAF4E1" font-family="Georgia,'Times New Roman','Amiri',serif" font-size="50" font-weight="700">Telefon İçin Mihrab</text>
     <rect x="438" y="236" width="500" height="2" fill="url(#bnRule)"/>
-    <text x="688" y="286" fill="#F0CF74" font-family="Georgia,'Times New Roman',serif" font-size="21" font-weight="600">Dedem adına vakfedilmiştir — Allah rahmet eylesin</text>
+    <text x="688" y="286" fill="#F0CF74" font-family="Georgia,'Times New Roman',serif" font-size="21" font-weight="600">Allah rızası için dünya genelindeki Müslümanlara vakfedilmiştir</text>
     <text x="688" y="338" fill="#B5DEC8" font-family="'Segoe UI',Arial,sans-serif" font-size="19">Namaz  ·  Kur’an-ı Kerim  ·  Hadis  ·  Zikirler  ·  İlim</text>
   </g>
 </svg>

@@ -127,7 +127,7 @@ function initializeProjectInfo() {
     const button = event.currentTarget;
     button.disabled = true;
     try {
-      await window.mihrabApi.openProjectContact('paypal');
+      await window.mihrabApi.openExternalUrl('https://www.paypal.com/paypalme/medr19');
       document.getElementById('paypal-redirect-dialog').close();
     } catch (error) {
       document.getElementById('paypal-redirect-error').textContent = error.message;
@@ -137,6 +137,15 @@ function initializeProjectInfo() {
   });
 }
 
-document.querySelectorAll("[data-project-repository]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();window.mihrabApi.openExternalUrl(link.href).catch(error=>showOperationResultModal({success:false,title:"تعذر فتح المستودع",summary:error.message}));}));
-
-document.querySelectorAll("[data-privacy-policy]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();window.mihrabApi.openExternalUrl(link.href).catch(error=>showOperationResultModal({success:false,title:"تعذر فتح سياسة الخصوصية",summary:error.message}));}));
+document.addEventListener('click', (event) => {
+  const link = event.target?.closest?.('[data-project-repository], [data-privacy-policy], [data-about-source-link], [data-quran-translation-source]');
+  if (!link || !link.href) return;
+  event.preventDefault();
+  window.mihrabApi.openExternalUrl(link.href).catch((error) => {
+    if (link.hasAttribute('data-project-repository')) {
+      showOperationResultModal({ success: false, title: 'تعذر فتح المستودع', summary: error.message });
+    } else if (link.hasAttribute('data-privacy-policy')) {
+      showOperationResultModal({ success: false, title: 'تعذر فتح سياسة الخصوصية', summary: error.message });
+    }
+  });
+});

@@ -84,6 +84,17 @@ class MihrabMobileApi {
     this._initScheduler();
   }
 
+  async getSpeechRecognitionStatus() {
+    const plugin=typeof window!=='undefined'&&window.MihrabNative?.Speech;
+    if(!plugin)return {available:false};
+    try{return await plugin.getStatus();}catch{return {available:false};}
+  }
+  async startSpeechRecognition(options={}) {
+    const plugin=typeof window!=='undefined'&&window.MihrabNative?.Speech;
+    if(!plugin)throw new Error('Speech recognition unavailable');
+    return plugin.recognize({language:String(options.language||'en-US')});
+  }
+
   getAppNow() {
     return new Date();
   }
@@ -336,6 +347,27 @@ class MihrabMobileApi {
       this.events.emit('app:region-updated',res.config);return res;
     }finally{this.locationRefreshing=false;}
   }
+  async getQiblaLocation(useDevice = false) {
+    const { Coordinates, Qibla } = require('adhan');
+    const saved = this.prayerEngine.getLocation();
+    let { lat, lng, city } = saved;
+    if (useDevice) {
+      const geo = window.MihrabNative?.Geolocation;
+      if (!geo) throw Error('Location unavailable');
+      let permission = await geo.checkPermissions();
+      if (permission.location !== 'granted' && permission.coarseLocation !== 'granted')
+        permission = await geo.requestPermissions({ permissions: ['coarseLocation'] });
+      if (permission.location !== 'granted' && permission.coarseLocation !== 'granted')
+        throw Error('Location permission denied');
+      const position = await geo.getCurrentPosition({ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+      lat = position.coords.latitude;
+      lng = position.coords.longitude;
+      city = '';
+    }
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw Error('Invalid location');
+    return { lat, lng, city, bearing: Qibla(new Coordinates(lat, lng)) };
+  }
+
   async getPrayerTimes() {
     return this.prayerEngine.calculateLocalPrayerTimes(this.getAppNow());
   }
@@ -396,7 +428,7 @@ class MihrabMobileApi {
   }
 
   async copyHadith(key) {
-    const text = this.hadithEngine.formatHadithMarkdown(key, false);
+    const text = this.hadithEngine.formatHadithMarkdown(key, false, value => window.mihrabLocale?.fragment(value) ?? value);
     if (typeof navigator !== 'undefined') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -690,6 +722,7 @@ class MihrabMobileApi {
   }
 
   async clearResourceCache() {
+    this.events.emit('resources:updated', { reason: 'cache', at: Date.now() });
     return { success: true };
   }
 
@@ -697,11 +730,33 @@ class MihrabMobileApi {
     if (kind === 'hadith') {
       this.hadithEngine.initializeLocalDatabase();
     }
+    if (kind === 'history' && this.networkMeter) {
+      this.networkMeter.state = { version: 1, since: new Date().toISOString(), days: {}, hours: {}, baseline: this.networkMeter.state.baseline || null };
+      this.storage.writeJsonSafe('network-usage', this.networkMeter.state);
+    }
+    this.events.emit('resources:updated', { reason: 'storage', at: Date.now() });
     return {
       success: true,
       hadithState: kind === 'hadith' ? this.hadithEngine.getHadithForPrayer('reset') : null,
       feeds: kind === 'youtube' ? this.youtubeEngine.getFeedState('all') : null,
     };
+  }
+
+  isNetworkAllowed(category = 'other') {
+    return networkAllowed(this.storage.getConfig(), category);
+  }
+
+  recordNetworkUsage(category, bytes) {
+    this.networkMeter?.record?.(category || 'other', bytes);
+    this.events.emit('resources:updated', { reason: 'network', at: Date.now() });
+  }
+
+  notifyStorageChanged() {
+    this.events.emit('resources:updated', { reason: 'storage', at: Date.now() });
+  }
+
+  onResourcesUpdated(cb) {
+    return this.events.on('resources:updated', cb);
   }
 
   // ==========================================================================
@@ -766,13 +821,17 @@ class MihrabMobileApi {
       background:themeIndex<0?-1:themeIndex*2+(activeMode==='dark'?1:0),
       text:cssVariables['--text-primary'],muted:cssVariables['--text-secondary'],accent:cssVariables['--accent-primary'],
     };
-    const key=JSON.stringify([G.dateKey(now,loc.timeZone),loc,config.prayerAdjustments,config.officialSync?.lastSuccessfulReport,palette]);
+    await window.mihrabLocale?.ready;
+    const localize = value => window.mihrabLocale?.localize(value) ?? value;
+    const language = document.documentElement.lang || 'ar';
+    const labels = { language, empty: localize('افتح محراب لتحديث المواقيت'), remaining: localize('الوقت المتبقي'), elapsed: localize('مضى على الأذان') };
+    const key=JSON.stringify([G.dateKey(now,loc.timeZone),loc,config.prayerAdjustments,config.officialSync?.lastSuccessfulReport,palette,language]);
     if(this.lastWidgetKey===key)return {unchanged:true};
     const prayers=[];
     for(let i=-1;i<8;i++)for(const prayer of this.prayerEngine.calculateLocalPrayerTimes(G.shiftDay(now,i,loc.timeZone)).prayers){
-      if(prayer.id!=='sunrise'&&prayer.time)prayers.push({id:prayer.id,name:prayer.name,at:new Date(prayer.time).getTime(),time24:prayer.time24});
+      if(prayer.id!=='sunrise'&&prayer.time)prayers.push({id:prayer.id,name:prayer.name,displayName:localize(prayer.name.startsWith('صلاة ') ? prayer.name : 'صلاة '+prayer.name),at:new Date(prayer.time).getTime(),time24:prayer.time24});
     }
-    await plugin.updatePrayerWidget({payload:JSON.stringify({city:loc.city,timeZone:loc.timeZone,palette,graceMs:require('../ui/prayer-display').GRACE_MS,prayers})});
+    await plugin.updatePrayerWidget({payload:JSON.stringify({city:localize(loc.city),timeZone:loc.timeZone,palette,labels,graceMs:require('../ui/prayer-display').GRACE_MS,prayers})});
     this.lastWidgetKey=key;return {updated:true};
   }
   async requestPrayerWidget(){
@@ -839,6 +898,8 @@ function setupMihrabMobileApi(options = {}) {
     window.mihrabApi = api;
     window.MihrabMobileApi = api;
     window.addEventListener('mihrab:interface-language-changed', () => {
+      api.lastWidgetKey = null;
+      api.publishPrayerWidget().catch(error => console.warn('[Mihrab widget]', error.message));
       api.rescheduleNotifications().catch(error =>
         api.events.emit('app:notification-error', { message: error.message }));
     });

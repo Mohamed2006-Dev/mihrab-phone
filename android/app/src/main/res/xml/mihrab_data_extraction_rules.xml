@@ -2,8 +2,10 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="mihrab.local-sync.v1.xml"/>
+        <exclude domain="sharedpref" path="mihrab.assistant.vault.v1.xml"/>
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="mihrab.local-sync.v1.xml"/>
+        <exclude domain="sharedpref" path="mihrab.assistant.vault.v1.xml"/>
     </device-transfer>
 </data-extraction-rules>

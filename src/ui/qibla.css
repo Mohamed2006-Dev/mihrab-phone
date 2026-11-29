@@ -1,0 +1,47 @@
+#btn-qibla {
+  inset-inline-end: calc(max(12px, var(--safe-left, 0px)) + 96px);
+  top: calc(10px + var(--safe-top, 0px)); bottom: auto;
+  width: 44px; height: 44px;
+}
+:root[dir=ltr] #btn-qibla { inset-inline-end: calc(max(12px, var(--safe-right, 0px)) + 96px); }
+#qibla-dialog {
+  color: var(--text-primary); background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle); border-radius: 1.25rem;
+  width: min(24rem, 92vw); max-height: 90dvh; margin: auto; padding: 1rem;
+  box-shadow: 0 20px 50px #0005;
+}
+#qibla-dialog::backdrop { background: #0a1713a0; }
+#qibla-dialog header { display: flex; justify-content: space-between; align-items: center; }
+#qibla-dialog h2,#qibla-dialog p { margin: .3rem 0; }
+.qibla-compass { position: relative; width: min(100%, 17rem); aspect-ratio: 1; margin: .6rem auto .3rem; --qibla-accent: var(--accent-primary, #79d6ae); --qibla-gold: #d9b46a; }
+.qibla-compass > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.qibla-rose { will-change: transform; transform-origin: 50% 50%; backface-visibility: hidden; }
+.qibla-face { fill: color-mix(in srgb, var(--bg-secondary, #10201b) 86%, var(--qibla-accent)); stroke: color-mix(in srgb, var(--qibla-accent) 35%, transparent); stroke-width: 1.5; }
+.qibla-inner { fill: none; stroke: color-mix(in srgb, var(--text-primary, #fff) 10%, transparent); }
+.qibla-ticks line { stroke: color-mix(in srgb, var(--text-primary, #fff) 38%, transparent); stroke-width: 1.2; stroke-linecap: round; }
+.qibla-ticks line.major { stroke: var(--text-primary, #fff); stroke-width: 2; }
+.qibla-rose .cardinal { fill: var(--text-primary, #fff); font: 700 15px/1 var(--font-family-base, system-ui); }
+.qibla-rose .cardinal.north { fill: #ff7a6b; }
+.qibla-rose .degree { fill: var(--text-secondary, #a9bbb2); font: 500 8.5px/1 var(--font-family-base, system-ui); }
+.qibla-beam { stroke: var(--qibla-gold); stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.qibla-tip { fill: none; stroke: var(--qibla-gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.qibla-kaaba rect { fill: #15130f; stroke: var(--qibla-gold); stroke-width: 1.8; }
+.qibla-kaaba path { stroke: var(--qibla-gold); stroke-width: 2; }
+.qibla-lubber { fill: var(--qibla-accent); transition: fill .25s; }
+.qibla-hub { fill: var(--bg-surface-elevated, #13241e); stroke: color-mix(in srgb, var(--qibla-accent) 45%, transparent); stroke-width: 1.5; transition: stroke .25s, fill .25s; }
+.qibla-heading { fill: var(--text-primary, #fff); font: 700 15px/1 var(--font-family-base, system-ui); font-variant-numeric: tabular-nums; direction: ltr; }
+.qibla-compass.aligned .qibla-hub { fill: color-mix(in srgb, var(--qibla-gold) 22%, var(--bg-surface-elevated, #13241e)); stroke: var(--qibla-gold); }
+.qibla-compass.aligned .qibla-lubber { fill: var(--qibla-gold); }
+.qibla-compass::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 0 transparent; transition: box-shadow .35s; }
+.qibla-compass.aligned::after { box-shadow: 0 0 0 3px color-mix(in srgb, var(--qibla-gold) 55%, transparent), 0 0 34px color-mix(in srgb, var(--qibla-gold) 35%, transparent); }
+@media (prefers-reduced-motion: reduce) { .qibla-compass::after, .qibla-lubber, .qibla-hub { transition: none; } }
+.qibla-readout { text-align: center; }
+.qibla-readout small { color: var(--text-secondary); }
+.qibla-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-block-start: .7rem; }
+.qibla-calibrate { margin-top: .5rem; display: flex; gap: .5rem; align-items: center; }
+.qibla-calibrate[hidden] { display: none; }
+.qibla-calibrate svg { width: 96px; flex: none; color: var(--accent-primary); }
+.qibla-calibrate .phone { offset-path: path("M48 25 C22 -7 0 14 10 31 C20 50 35 40 48 25 C74 -7 96 14 86 31 C76 50 61 40 48 25"); offset-rotate: 0deg; offset-anchor: center; animation: qibla-calibration 3s linear infinite; }
+@keyframes qibla-calibration { to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .qibla-calibrate .phone { animation: none; } }
+@media (max-width: 390px) { #btn-qibla { width: 40px; height: 40px; top: calc(8px + var(--safe-top, 0px)); } }

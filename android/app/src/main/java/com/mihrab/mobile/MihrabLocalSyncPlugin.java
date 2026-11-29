@@ -142,7 +142,7 @@ public class MihrabLocalSyncPlugin extends Plugin {
                         throw new CertificateException("client_certificate_not_expected");
                     }
                     @Override public void checkServerTrusted(X509Certificate[] chain, String type) throws CertificateException {
-                        if (chain == null || chain.length == 0) throw new CertificateException("missing_certificate");
+                        if (chain == null || chain.length != 1) throw new CertificateException("unexpected_certificate_chain");
                         chain[0].checkValidity();
                         try {
                             byte[] fingerprint = MessageDigest.getInstance("SHA-256").digest(chain[0].getEncoded());
@@ -152,13 +152,42 @@ public class MihrabLocalSyncPlugin extends Plugin {
                 };
                 SSLContext tls = SSLContext.getInstance("TLSv1.3");
                 tls.init(null, new X509TrustManager[]{verifier}, new SecureRandom());
+                javax.net.ssl.SSLSocketFactory baseFactory = tls.getSocketFactory();
+                javax.net.ssl.SSLSocketFactory tls13Only = new javax.net.ssl.SSLSocketFactory() {
+                    private java.net.Socket tighten(java.net.Socket socket) {
+                        if (socket instanceof javax.net.ssl.SSLSocket) {
+                            ((javax.net.ssl.SSLSocket) socket).setEnabledProtocols(new String[]{"TLSv1.3"});
+                        }
+                        return socket;
+                    }
+                    @Override public String[] getDefaultCipherSuites() { return baseFactory.getDefaultCipherSuites(); }
+                    @Override public String[] getSupportedCipherSuites() { return baseFactory.getSupportedCipherSuites(); }
+                    @Override public java.net.Socket createSocket(java.net.Socket s, String h, int p, boolean a) throws java.io.IOException { return tighten(baseFactory.createSocket(s, h, p, a)); }
+                    @Override public java.net.Socket createSocket(String h, int p) throws java.io.IOException { return tighten(baseFactory.createSocket(h, p)); }
+                    @Override public java.net.Socket createSocket(String h, int p, java.net.InetAddress lh, int lp) throws java.io.IOException { return tighten(baseFactory.createSocket(h, p, lh, lp)); }
+                    @Override public java.net.Socket createSocket(java.net.InetAddress h, int p) throws java.io.IOException { return tighten(baseFactory.createSocket(h, p)); }
+                    @Override public java.net.Socket createSocket(java.net.InetAddress a, int p, java.net.InetAddress la, int lp) throws java.io.IOException { return tighten(baseFactory.createSocket(a, p, la, lp)); }
+                };
                 connection = (HttpsURLConnection) new URL("https://" + host + ":17777" + route).openConnection(java.net.Proxy.NO_PROXY);
-                connection.setSSLSocketFactory(tls.getSocketFactory());
+                connection.setSSLSocketFactory(tls13Only);
+                connection.setHostnameVerifier((hostname, session) -> {
+                    if (!host.equals(hostname) || !"TLSv1.3".equals(session.getProtocol())) return false;
+                    try {
+                        java.security.cert.Certificate[] peer = session.getPeerCertificates();
+                        if (peer == null || peer.length != 1) return false;
+                        byte[] fp = MessageDigest.getInstance("SHA-256").digest(peer[0].getEncoded());
+                        return MessageDigest.isEqual(expected, fp);
+                    } catch (Exception e) {
+                        return false;
+                    }
+                });
                 connection.setInstanceFollowRedirects(false);
                 connection.setConnectTimeout(4500);
                 connection.setReadTimeout(6500);
                 connection.setRequestMethod("POST");
                 connection.setRequestProperty("Content-Type", "application/json");
+                connection.setRequestProperty("Accept", "application/json");
+                connection.setRequestProperty("Cache-Control", "no-store");
                 String token = call.getString("token", "");
                 if (!token.isEmpty()) {
                     if (!token.matches("[A-Za-z0-9_-]{43}")) throw new IllegalArgumentException("invalid_token");

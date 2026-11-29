@@ -78,8 +78,10 @@ public class MihrabPrayerWidget extends AppWidgetProvider {
                 setThemeColor(view,R.id.widget_countdown,palette.optString("accent"));
             }
             view.setTextViewText(R.id.widget_city,data.optString("city","محراب"));
+            org.json.JSONObject labels=data.optJSONObject("labels");
+            if(labels==null)labels=new org.json.JSONObject();
             String prayerName=next==null?"":next.optString("name").trim();
-            view.setTextViewText(R.id.widget_prayer,next==null?"افتح محراب لتحديث المواقيت":WidgetPrayerState.title(prayerName));
+            view.setTextViewText(R.id.widget_prayer,next==null?labels.optString("empty",context.getString(R.string.widget_refresh)):next.optString("displayName",WidgetPrayerState.title(prayerName)));
             view.setViewVisibility(R.id.widget_countdown,next==null?View.GONE:View.VISIBLE);
             view.setViewVisibility(R.id.widget_remaining,next==null?View.GONE:View.VISIBLE);
             SimpleDateFormat time=new SimpleDateFormat("HH:mm",Locale.US);time.setTimeZone(TimeZone.getTimeZone(data.optString("timeZone","UTC")));
@@ -90,7 +92,7 @@ public class MihrabPrayerWidget extends AppWidgetProvider {
             }
             view.setTextViewText(R.id.widget_time, clock);
             if(next!=null){
-                view.setTextViewText(R.id.widget_remaining,elapsed?"مضى على الأذان  ":"الوقت المتبقي  ");
+                view.setTextViewText(R.id.widget_remaining,(elapsed?labels.optString("elapsed",context.getString(R.string.widget_elapsed)):labels.optString("remaining",context.getString(R.string.widget_remaining)))+"  ");
                 view.setBoolean(R.id.widget_countdown,"setCountDown",!elapsed);
                 view.setChronometer(R.id.widget_countdown,SystemClock.elapsedRealtime()+nextAt-now,elapsed?"+%s":"%s",true);
             }

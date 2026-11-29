@@ -13,6 +13,9 @@ const detail = (value) =>
     : 'غير مذكور في المصدر';
 
 function buildHadithImageHtml(hadith, baseDir = '', suppliedFont = '', suppliedBold = '') {
+  const localize = value => globalThis.window?.mihrabLocale?.localize(value) ?? value;
+  const language = globalThis.document?.documentElement?.lang || 'ar';
+  const label = value => escapeHtml(localize(value));
   if (!hadith?.text?.trim()) throw Error('لا يوجد متن حديث لإنشاء الصورة.');
   if (hadith.text.length > 18000) throw Error('نص الحديث أطول من سعة بطاقة الصورة.');
 
@@ -30,12 +33,10 @@ function buildHadithImageHtml(hadith, baseDir = '', suppliedFont = '', suppliedB
     ? `@font-face{font-family:Amiri;src:url(data:font/woff2;base64,${fontData}) format('woff2');font-weight:400}`
     : `@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');`;
 
-  const ornament =
-    '<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 63 24 86 14 76 37 96 50 76 63 86 86 63 76 50 96 37 76 14 86 24 63 4 50 24 37 14 14 37 24Z" stroke="currentColor" stroke-width="1.2"/><path d="M50 18 82 50 50 82 18 50Z" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="12" stroke="currentColor"/></svg>';
   const field = (label, value) =>
-    `<div class="detail"><dt>${label}</dt><dd>${escapeHtml(detail(value))}</dd></div>`;
+    `<div class="detail"><dt>${escapeHtml(localize(label))}</dt><dd>${escapeHtml(value && !/^(?:-|غير مسجل[ة]?)$/.test(String(value).trim()) ? String(value) : localize('غير مذكور في المصدر'))}</dd></div>`;
 
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+  return `<!doctype html><html lang="${escapeHtml(language)}" dir="${['ar','ur'].includes(language) ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><style>
   ${fontFace}
   ${suppliedBold ? `@font-face{font-family:Amiri;src:url(data:font/woff2;base64,${suppliedBold}) format('woff2');font-weight:700}` : ''}
   *{box-sizing:border-box}html,body{margin:0;width:1200px;background:#103a30;font-family:Amiri,serif}body{overflow:hidden}
@@ -43,8 +44,10 @@ function buildHadithImageHtml(hadith, baseDir = '', suppliedFont = '', suppliedB
   .outer-line{position:absolute;inset:24px;border:1px solid #bba36c88;border-radius:42px;pointer-events:none}
   .frame{position:relative;background:#f8f4e9;border:2px solid #c3aa73;border-radius:32px;padding:50px 58px 38px;color:#183e33;overflow:hidden}
   .frame:before{content:'';position:absolute;inset:13px;border:1px solid #c3aa7355;border-radius:22px;pointer-events:none}
-  .corner{position:absolute;width:108px;height:108px;color:#bfa268;opacity:.38;top:23px}.corner.right{right:22px}.corner.left{left:22px}
-  header{text-align:center;position:relative;padding-bottom:23px}.mihrab{width:48px;height:59px;margin:0 auto 8px;color:#aa8a4c}
+  header{text-align:center;position:relative;padding-bottom:25px}
+  .crown{display:flex;justify-content:center;align-items:center;gap:20px;margin:0 auto 6px;color:#aa8a4c}
+  .crown svg.sprig{width:112px;height:26px;opacity:.7}.crown svg.sprig:last-child{transform:scaleX(-1)}
+  .crown .mihrab{margin:0}.mihrab{width:48px;height:59px;margin:0 auto 8px;color:#aa8a4c}
   .brand{font-size:27px;letter-spacing:1px;color:#406758}.eyebrow{font-size:23px;color:#8b7446;margin:4px 0 0}
   .divider{width:180px;height:1px;background:#bba36c88;margin:18px auto 0;position:relative}.divider:after{content:'';position:absolute;width:8px;height:8px;background:#b49a62;transform:rotate(45deg);left:86px;top:-4px}
   .quote{font-size:${hadith.text.length > 1000 ? 40 : 48}px;line-height:1.95;text-align:center;margin:17px 0 29px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}
@@ -55,31 +58,42 @@ function buildHadithImageHtml(hadith, baseDir = '', suppliedFont = '', suppliedB
   .reference{margin-top:14px;font-size:19px;color:#65705b;text-align:center;line-height:1.8;overflow-wrap:anywhere}
   footer{display:flex;align-items:center;justify-content:center;gap:15px;border-top:1px solid #bba36c66;padding-top:21px;margin-top:25px;color:#7f775f;font-size:20px}
   footer svg{width:25px;height:25px;color:#aa8a4c}.mark{color:#a18750}
-  </style></head><body><main class="canvas"><div class="outer-line"></div><article class="frame"><div class="corner right">${ornament}</div><div class="corner left">${ornament}</div>
-  <header><svg class="mihrab" viewBox="0 0 48 60" fill="none"><path d="M6 57V28c0-12 12-15 18-24 6 9 18 12 18 24v29M2 57h44M15 57V30c0-6 6-9 9-13 3 4 9 7 9 13v27" stroke="currentColor" stroke-width="1.6"/></svg><div class="brand">مِحْراب</div><p class="eyebrow">حديث وتذكرة</p><div class="divider"></div></header>
-  <div class="quote">${escapeHtml(hadith.text)}</div>
-  <dl class="grade"><dt>درجة الحديث</dt><dd>${escapeHtml(detail(hadith.grade))}</dd></dl>
-  <dl class="details">${field('الراوي', hadith.rawi)}${field('المحدّث', hadith.mohdith)}${field('التخريج', hadith.book)}${hadith.pageNumber ? field('الصفحة أو الرقم', hadith.pageNumber) : ''}</dl>
-  <div class="reference">الناشر والمصدر: موسوعة الأحاديث النبوية — HadeethEnc.com</div>
-  <footer><span>مِحْراب</span><span class="mark">•</span><span>تذكير يطمئنّ به القلب</span></footer>
+  </style></head><body><main class="canvas"><div class="outer-line"></div><article class="frame">
+  <header><div class="crown"><svg class="sprig" viewBox="0 0 112 26" fill="none" aria-hidden="true"><path d="M2 13h25m58 0h25M26 13Q40 13 49 3L56 13 49 23Q40 13 26 13ZM86 13Q72 13 63 3L56 13 63 23Q72 13 86 13ZM33 13Q43 9 49 13Q43 17 33 13ZM79 13Q69 9 63 13Q69 17 79 13Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><circle cx="56" cy="13" r="2" fill="currentColor"/></svg><svg class="mihrab" viewBox="0 0 48 60" fill="none"><path d="M6 57V28c0-12 12-15 18-24 6 9 18 12 18 24v29M2 57h44M15 57V30c0-6 6-9 9-13 3 4 9 7 9 13v27" stroke="currentColor" stroke-width="1.6"/></svg><svg class="sprig" viewBox="0 0 112 26" fill="none" aria-hidden="true"><path d="M2 13h25m58 0h25M26 13Q40 13 49 3L56 13 49 23Q40 13 26 13ZM86 13Q72 13 63 3L56 13 63 23Q72 13 86 13ZM33 13Q43 9 49 13Q43 17 33 13ZM79 13Q69 9 63 13Q69 17 79 13Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><circle cx="56" cy="13" r="2" fill="currentColor"/></svg></div><div class="brand">${label('محراب')}</div><p class="eyebrow">${label('حديث وتذكرة')}</p><div class="divider"></div></header>
+  <div class="quote" dir="auto">${escapeHtml(hadith.text)}</div>
+  <dl class="grade"><dt>${label('درجة الحديث')}</dt><dd>${escapeHtml(detail(hadith.grade))}</dd></dl>
+  <dl class="details">${field('الراوي', hadith.rawi)}${field('التخريج', hadith.book)}${hadith.pageNumber ? field('الصفحة أو الرقم', hadith.pageNumber) : ''}</dl>
+  <div class="reference">${label('الناشر والمصدر: موسوعة الأحاديث النبوية — HadeethEnc.com')}</div>
+  <footer><span>${label('محراب')}</span><span class="mark">•</span><span>${label('تذكير يطمئنّ به القلب')}</span></footer>
   </article></main></body></html>`;
 }
 
 function renderHadithSvg(hadith) {
-  const quote = escapeHtml(hadith.text || '');
+  const label = value => escapeHtml(globalThis.window?.mihrabLocale?.localize(value) ?? value);
+  const text = String(hadith.text || '');
+  const quote = escapeHtml(text);
+  const lines = text.replace(/\p{M}/gu, '').split(/\r?\n/).reduce(
+    (count, line) => count + Math.max(1, Math.ceil(line.length / 39)), 0);
+  const quoteHeight = Math.max(325, lines * 44);
+  const height = 230 + quoteHeight;
   const grade = escapeHtml(detail(hadith.grade));
   const rawi = escapeHtml(detail(hadith.rawi));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-    <rect width="800" height="600" fill="#103a30"/>
-    <rect x="20" y="20" width="760" height="560" rx="20" fill="#f8f4e9" stroke="#c3aa73" stroke-width="3"/>
-    <text x="400" y="70" font-family="Amiri, serif" font-size="28" font-weight="bold" fill="#183e33" text-anchor="middle">مِحْراب — حديث وتذكرة</text>
-    <foreignObject x="60" y="100" width="680" height="360">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="${height}" viewBox="0 0 800 ${height}">
+    <rect width="800" height="${height}" fill="#103a30"/>
+    <rect x="20" y="20" width="760" height="${height - 40}" rx="20" fill="#f8f4e9" stroke="#c3aa73" stroke-width="3"/>
+    <g fill="none" stroke="#aa8a4c" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M386 73V55q0-9 14-19 14 10 14 19v18m-21 0V56q0-5 7-11 7 6 7 11v17m-25 0h36"/>
+      <path id="sprig" d="M248 59h26q15 0 28-10l10 10-10 10q-13-10-28-10Zm64 0h35"/>
+      <use href="#sprig" transform="translate(800) scale(-1 1)"/>
+    </g>
+    <text x="400" y="103" font-family="Amiri, serif" font-size="24" font-weight="bold" fill="#183e33" text-anchor="middle">${label('محراب')} — ${label('حديث وتذكرة')}</text>
+    <foreignObject x="60" y="120" width="680" height="${quoteHeight}">
       <div xmlns="http://www.w3.org/1999/xhtml" style="font-family: Amiri, serif; font-size: 24px; line-height: 1.8; color: #183e33; text-align: center; direction: rtl;">
         ${quote}
       </div>
     </foreignObject>
-    <text x="400" y="490" font-family="Amiri, serif" font-size="20" fill="#5d7159" text-anchor="middle">الدرجة: ${grade} | الراوي: ${rawi}</text>
-    <text x="400" y="530" font-family="Amiri, serif" font-size="16" fill="#888" text-anchor="middle">موسوعة الأحاديث النبوية HadeethEnc.com</text>
+    <text x="400" y="${height - 73}" font-family="Amiri, serif" font-size="20" fill="#5d7159" text-anchor="middle">${label('درجة الحديث')}: ${grade} | ${label('الراوي')}: ${rawi}</text>
+    <text x="400" y="${height - 42}" font-family="Amiri, serif" font-size="16" fill="#888" text-anchor="middle">${label('موسوعة الأحاديث النبوية HadeethEnc.com')}</text>
   </svg>`;
 }
 

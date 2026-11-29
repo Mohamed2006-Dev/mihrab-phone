@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_description">Mihrab: Salat berikutnya, waktunya, dan waktu tersisa dari jadwal tersimpan.</string>
+    <string name="widget_preview">Mihrab · Pratinjau</string>
+    <string name="widget_next_prayer">Salat Berikutnya</string>
+    <string name="widget_example_prayer">Salat Zuhur</string>
+    <string name="widget_remaining">Waktu tersisa</string>
+    <string name="widget_elapsed">Waktu sejak Adzan</string>
+    <string name="widget_refresh">Buka Mihrab untuk memperbarui waktu salat</string>
+    <string name="app_name">Mihrab</string>
+    <string name="title_activity_main">Mihrab</string>
+</resources>

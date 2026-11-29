@@ -3,7 +3,7 @@ import { Geolocation } from '@capacitor/geolocation';
 import { Preferences } from '@capacitor/preferences';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { App } from '@capacitor/app';
-import locationIndex from '../../data/geography/location-index.json';
+import { StatusBar } from '@capacitor/status-bar';
 /**
  * نقطة انطلاق المتصفح والهاتف الموحدة (Browser & Mobile Bundle Entry Point).
  *
@@ -92,8 +92,7 @@ if (typeof window !== 'undefined') {
     'amber-gold': themeAmber,
   };
 
-  window.__MIHRAB_LOCATION_INDEX__=locationIndex;
-  window.MihrabNative={Geolocation,Preferences,LocalNotifications,App,DeviceInfo:registerPlugin('MihrabDevice')};
+  window.MihrabNative={Geolocation,Preferences,LocalNotifications,App,DeviceInfo:registerPlugin('MihrabDevice'),Speech:registerPlugin('MihrabSpeech')};
   window.MihrabCapabilities = CAPABILITIES;
   window.MihrabNetwork = { policy, allowed, categoryFor, CATEGORIES };
   window.MobileStorage = MobileStorage;
@@ -120,16 +119,21 @@ if (typeof window !== 'undefined') {
     window.MihrabBoot?.whenReady.then(tick);
     App.addListener('resume',tick);
     window.addEventListener('online',tick);
+    api.events.on('app:region-updated',tick);
     setInterval(()=>{if(!document.hidden)tick();},30000);
     setInterval(()=>{
       const panel=document.getElementById('data-settings-section-panel-sync');
       if(!document.hidden && panel && !panel.hidden && document.getElementById('tab-settings')?.classList.contains('active'))
         sync.tick({statusOnly:true}).catch(error=>console.warn('[Mihrab local sync]',error.name));
-    },4000);
+    },6000);
     window.MihrabNative.DeviceInfo.addListener('networkStatus',value=>window.dispatchEvent(new Event(value.connected?'online':'offline')));
     App.addListener('resume',()=>api.syncSystemPermissions().then(()=>api.refreshDeviceLocation()).then(()=>api.prayerAutomation.tick(api.getAppNow(),{retry:true})).then(()=>api.rescheduleNotifications()).catch(error=>api.events.emit('app:notification-error',{message:error.message})));
     App.addListener('appUrlOpen',({url})=>{if(url==='mihrab://prayers')document.querySelector('.mobile-bottom-nav [data-tab="tab-prayers"]')?.click();});
     App.addListener('backButton',()=>{
+      const trSheet = document.getElementById('quran-reader-translation-sheet');
+      if (trSheet?.open) { trSheet.close(); return; }
+      const idxSheet = document.getElementById('quran-reader-index-sheet');
+      if (idxSheet?.open) { idxSheet.close(); return; }
       const readerConfirmation = document.getElementById('quran-reader-exit-confirmation');
       if (readerConfirmation?.open) { readerConfirmation.close(); return; }
       const quranReader = document.getElementById('quran-reader-dialog');
@@ -144,11 +148,167 @@ if (typeof window !== 'undefined') {
         adhkarBack.click();
         return;
       }
+      const settingsTab = document.getElementById('tab-settings');
+      if (settingsTab?.classList.contains('active') && settingsTab.dataset.view === 'section') {
+        settingsTab.querySelector('.phone-settings-back')?.click();
+        return;
+      }
       if(!document.getElementById('tab-prayers')?.classList.contains('active'))document.querySelector('.mobile-bottom-nav [data-tab="tab-prayers"]')?.click();
       else App.minimizeApp();
     });
+
+    // Native Google Play In-App Update floating pill (no extra Settings tab needed).
+    const initMobilePlayUpdate = () => {
+      const device = window.MihrabNative?.DeviceInfo;
+      if (!device?.checkPlayUpdate) return;
+      let pill = null;
+      let actionBtn = null;
+      let labelSpan = null;
+      let currentPhase = 'idle';
+      let dismissedPhase = null;
+
+      const ensurePill = () => {
+        if (pill) return;
+        pill = document.createElement('div');
+        pill.id = 'mobile-update-pill';
+        pill.className = 'mobile-update-pill';
+        pill.hidden = true;
+        pill.setAttribute('role', 'status');
+
+        actionBtn = document.createElement('button');
+        actionBtn.type = 'button';
+        actionBtn.className = 'mobile-update-pill-action';
+        actionBtn.innerHTML =
+          '<svg class="mobile-update-pill-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+        labelSpan = document.createElement('span');
+        actionBtn.append(labelSpan);
+        actionBtn.addEventListener('click', () => {
+          if (currentPhase === 'downloaded') {
+            device.completePlayUpdate?.().catch(() => {});
+          } else if (currentPhase === 'available') {
+            device.startPlayUpdate?.().catch(() => {});
+          }
+        });
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'mobile-update-pill-close';
+        closeBtn.setAttribute('aria-label', 'إخفاء إشعار التحديث');
+        closeBtn.innerHTML =
+          '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        closeBtn.addEventListener('click', () => {
+          dismissedPhase = currentPhase;
+          pill.hidden = true;
+        });
+
+        pill.append(actionBtn, closeBtn);
+        document.body.append(pill);
+      };
+
+      const renderPhase = (status) => {
+        const phase = status?.phase || 'idle';
+        currentPhase = phase;
+        if (phase === 'idle') {
+          if (pill) pill.hidden = true;
+          return;
+        }
+        if (dismissedPhase && dismissedPhase === phase) return;
+        ensurePill();
+        pill.dataset.phase = phase;
+        if (phase === 'downloaded') {
+          labelSpan.textContent = 'تحديث وإعادة التشغيل';
+          pill.hidden = false;
+        } else if (phase === 'downloading') {
+          labelSpan.textContent = 'جارٍ تنزيل التحديث ' + Math.round(status.percent || 0) + '%';
+          pill.hidden = false;
+        } else if (phase === 'available') {
+          labelSpan.textContent = 'تحديث جديد متاح';
+          pill.hidden = false;
+        }
+      };
+
+      device.addListener?.('playUpdateStatus', renderPhase);
+      const check = () => device.checkPlayUpdate().then(renderPhase).catch(() => {});
+      window.MihrabBoot?.whenReady.then(() => setTimeout(check, 2500));
+      App.addListener('resume', check);
+    };
+
+    // Native Google Play In-App Review for frequent users (calm timing, 90-day cooldown).
+    const initMobileInAppReview = () => {
+      const device = window.MihrabNative?.DeviceInfo;
+      if (!device?.requestInAppReview) return;
+      const STORAGE_KEY = 'mihrab.reviewTracker.v1';
+      const COOLDOWN_MS = 90 * 24 * 60 * 60 * 1000;
+      let tracker = { opens: 0, days: [], lastPromptAt: 0 };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          tracker = {
+            opens: Number(saved.opens) || 0,
+            days: Array.isArray(saved.days) ? saved.days.filter(Boolean).slice(-30) : [],
+            lastPromptAt: Number(saved.lastPromptAt) || 0,
+          };
+        }
+      } catch (_) {}
+
+      const today = new Date().toISOString().slice(0, 10);
+      tracker.opens += 1;
+      if (!tracker.days.includes(today)) {
+        tracker.days.push(today);
+        if (tracker.days.length > 30) tracker.days = tracker.days.slice(-30);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tracker));
+      } catch (_) {}
+
+      const eligible =
+        tracker.opens >= 5 &&
+        tracker.days.length >= 3 &&
+        (!tracker.lastPromptAt || Date.now() - tracker.lastPromptAt >= COOLDOWN_MS);
+      if (!eligible) return;
+
+      window.MihrabBoot?.whenReady.then(() => {
+        setTimeout(() => {
+          if (document.hidden) return;
+          if (!document.getElementById('tab-prayers')?.classList.contains('active')) return;
+          if (document.querySelector('dialog[open]')) return;
+          tracker.lastPromptAt = Date.now();
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(tracker));
+          } catch (_) {}
+          device.requestInAppReview().catch(() => {});
+        }, 5000);
+      });
+    };
+
+    initMobilePlayUpdate();
+    initMobileInAppReview();
   }
   console.log('✅ [MihrabMobile] Platform bridge window.mihrabApi initialized successfully.');
 }
 
 export { MihrabMobileApi, setupMihrabMobileApi };
+
+// Full-screen app: the Android status bar stays hidden everywhere (it covered dialogs and headers).
+// Android can bring it back after resume or a system dialog, so hide it again then and refresh the safe areas.
+function bindReadingStatusBar() {
+  if (window.Capacitor?.getPlatform() !== 'android') return;
+  let update = Promise.resolve();
+  const refreshInsets = async () => {
+    try {
+      const info = await window.MihrabNative?.DeviceInfo?.getInfo?.();
+      if (!info) return;
+      document.documentElement.style.setProperty('--safe-top', (info.safeTop || 0) + 'px');
+      document.documentElement.style.setProperty('--safe-bottom', (info.safeBottom || 0) + 'px');
+    } catch (error) { console.warn(error); }
+  };
+  const hide = () => {
+    update = update.then(() => StatusBar.hide()).then(() => new Promise(r => setTimeout(r, 250))).then(refreshInsets).catch(console.warn);
+  };
+  hide();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') hide(); });
+  window.addEventListener('focus', hide);
+}
+if (document.readyState === 'loading')
+  document.addEventListener('DOMContentLoaded', bindReadingStatusBar, { once: true });
+else bindReadingStatusBar();

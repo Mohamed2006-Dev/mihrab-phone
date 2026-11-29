@@ -111,7 +111,7 @@
   const groups = [
     ['interface', 'الواجهة', 'Interface', ['language', 'appearance', 'notifications']],
     ['system', 'التطبيق والجهاز', 'App and device', ['sync', 'resources', 'performance']],
-    ['help', 'المساعدة', 'Help', ['report', 'other']],
+    ['help', 'المساعدة', 'Help', ['report']],
   ];
   const hub = document.createElement('nav');
   hub.className = 'phone-settings-hub';
@@ -136,8 +136,10 @@
   const back = document.createElement('button'); back.type = 'button'; back.className = 'phone-settings-back';
   back.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span></span>';
   const current = document.createElement('h2'); current.className = 'phone-settings-current';
-  bar.append(back, current);
+  const spacer = document.createElement('span'); spacer.className = 'phone-settings-bar-spacer'; spacer.setAttribute('aria-hidden', 'true');
+  bar.append(back, current, spacer);
   rail.before(hub, bar);
+  const scroller = () => document.querySelector('.app-shell > .main-content');
   const sync = () => {
     title.textContent = say('nav.settings', 'الإعدادات', 'Settings');
     back.querySelector('span').textContent = title.textContent;
@@ -149,20 +151,25 @@
   function open(id) {
     rail.querySelector('[data-settings-section="' + id + '"]')?.click();
     settings.dataset.view = 'section';
+    document.body.dataset.settingsView = 'section';
     sync();
+    scroller()?.scrollTo({ top: 0, behavior: 'instant' });
     window.scrollTo({ top: 0 });
     back.focus({ preventScroll: true });
   }
   function home() {
     settings.dataset.view = 'hub';
+    document.body.dataset.settingsView = 'hub';
+    scroller()?.scrollTo({ top: 0, behavior: 'instant' });
     window.scrollTo({ top: 0 });
   }
   back.onclick = home;
   settings.dataset.view = 'hub';
+  document.body.dataset.settingsView = 'hub';
   new MutationObserver(sync).observe(rail, { subtree: true, attributes: true, attributeFilter: ['aria-selected'], characterData: true, childList: true });
   // Leaving Settings returns to the hub; code that selects a section directly (deep links) opens it as a sub-page.
   new MutationObserver(() => { if (!settings.classList.contains('active')) home(); }).observe(settings, { attributes: true, attributeFilter: ['class'] });
-  rail.addEventListener('click', event => { if (event.target.closest('[data-settings-section]')) settings.dataset.view = 'section'; });
+  rail.addEventListener('click', event => { if (event.target.closest('[data-settings-section]')) { settings.dataset.view = 'section'; document.body.dataset.settingsView = 'section'; } });
   window.addEventListener('mihrab:interface-language-changed', sync);
   document.addEventListener('mihrab:interface-language-changed', sync);
   sync();

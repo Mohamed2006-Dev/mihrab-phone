@@ -60,7 +60,7 @@ window.MihrabBoot?.whenReady?.then(reflectSystemPermissions);
 window.addEventListener('online',()=>{
  const network=/تعذر الاتصال|الشبكة غير متاحة|غير متصل|انقطاع|عدم (?:توفر|وجود) (?:الشبكة|الإنترنت)|لا يوجد اتصال|دون اتصال|offline|failed to fetch|network|ERR_INTERNET_DISCONNECTED/i;
  for(const node of document.querySelectorAll('[role="status"],.settings-status'))if(network.test(node.textContent)){node.textContent='';}
- for(const dialog of document.querySelectorAll('dialog[open]'))if(network.test(dialog.textContent)&&/تعذر|فشل|خطأ|error/i.test(dialog.textContent))dialog.close();
+ for(const dialog of document.querySelectorAll('dialog[open]:not(#project-info-dialog):not(#quran-reader-dialog):not(#channel-directory):not(#paypal-redirect-dialog):not(#card-not-supported-dialog)'))if(network.test(dialog.textContent)&&/تعذر|فشل|خطأ|error/i.test(dialog.textContent))dialog.close();
 });
 
 function fitPrayerCards(){

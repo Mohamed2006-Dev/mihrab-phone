@@ -162,7 +162,7 @@ await esbuild.build({
       }));
     },
   }],
-  minify: false,
+  minify: true,
 });
 
 // Use a single offline build for both old and new WebViews. These classic
@@ -170,10 +170,16 @@ await esbuild.build({
 async function transformScripts(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
-    if (entry.isDirectory()) await transformScripts(file);
+    // Prebuilt ONNX Runtime files use top-level await and ship their own WebView support check; keep them as-is.
+    if (entry.isDirectory()) { if (entry.name !== 'nabra-encoder') await transformScripts(file); }
     else if (file.endsWith('.js') && file !== path.join(webDir, 'mobile-bundle.js')) {
       const source = fs.readFileSync(file, 'utf8');
-      const result = await esbuild.transform(source, { target: 'chrome69', sourcefile: file });
+      const result = await esbuild.transform(source, {
+        target: 'chrome69',
+        sourcefile: file,
+        minifyWhitespace: true,
+        minifySyntax: true,
+      });
       fs.writeFileSync(file, result.code);
     }
   }

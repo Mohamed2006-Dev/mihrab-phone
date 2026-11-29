@@ -339,3 +339,8 @@ html[data-performance] .main-content .hadith-quick-actions .ui-icon{display:inli
   .mobile-bottom-nav .mobile-nav-item { font-size: 10px; }
   .mobile-bottom-nav svg { width: 20px; height: 20px; }
 }
+
+
+body:has(#tab-adhkar.active.adhkar-reading) .app-shell { background: var(--bg-primary); }
+#tab-adhkar.active.adhkar-reading > .card-panel { border: 0; box-shadow: none; }
+body:has(#tab-adhkar.active.adhkar-reading) .app-shell::before { display: none; }

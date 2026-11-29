@@ -26,3 +26,14 @@ data/youtube-cache.json
 data/user-config.json
 data/network-usage.json
 data/personal-data(do_not_read_this_throw_network).json
+
+store-descriptions/
+
+# Local tools, caches & promo assets (not part of app source)
+AGENTS.md
+.hydrogen/
+android/app/.cxx/
+modern_generic_smartphone.glb
+promo-video/
+**/__pycache__/
+*.pyc

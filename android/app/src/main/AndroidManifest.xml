@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+    </queries>
+
     <application
         android:allowBackup="true"
+        android:usesCleartextTraffic="false"
         android:fullBackupContent="@xml/mihrab_backup_rules"
         android:dataExtractionRules="@xml/mihrab_data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
@@ -43,6 +49,7 @@
 
     <!-- Permissions -->
 
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />

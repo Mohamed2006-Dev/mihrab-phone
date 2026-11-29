@@ -2,17 +2,14 @@
 let inlineEditor = null;
 function positionInlineSettings() {
   if (!inlineEditor) return;
-  const popup = document.getElementById('inline-settings-popover'),
-    r = inlineEditor.button.getBoundingClientRect();
-  const width = Math.min(
-    inlineEditor.panel.id === 'region-general-settings' ? 410 : 380,
-    innerWidth - 24,
-  );
-  popup.style.width = width + 'px';
-  popup.style.left = Math.max(12, Math.min(innerWidth - width - 12, r.left)) + 'px';
-  const top = Math.max(12, Math.min(r.bottom + 8, innerHeight - 180));
-  popup.style.top = top + 'px';
-  popup.style.maxHeight = Math.min(540, Math.max(150, innerHeight - top - 16)) + 'px';
+  const popup = document.getElementById('inline-settings-popover');
+  // On phone, present Quran & Region settings as a clean centered modal popup window.
+  popup.dataset.modal = 'true';
+  popup.setAttribute('aria-modal', 'true');
+  popup.style.removeProperty('width');
+  popup.style.removeProperty('left');
+  popup.style.removeProperty('top');
+  popup.style.removeProperty('maxHeight');
 }
 function restoreInlineEditor() {
   if (!inlineEditor) return;
@@ -39,6 +36,8 @@ function openInlineSettings(button, panelId) {
   document.getElementById('inline-settings-content').append(panel);
   button.setAttribute('aria-expanded', 'true');
   const popup = document.getElementById('inline-settings-popover');
+  popup.dir = document.documentElement.dir || 'rtl';
+  popup.dataset.panel = panelId;
   popup.setAttribute('aria-label', panel.querySelector('h3')?.textContent || 'الإعدادات');
   positionInlineSettings();
   popup.showPopover();
@@ -323,7 +322,7 @@ function addPrayerNoticeButton(card, prayer, isFriday) {
     n = state.config?.notifications || {};
   const enabled = n.prayerEnabled !== false && n.prayers?.[key] !== false;
   button.setAttribute('aria-pressed', String(enabled));
-  button.setAttribute('aria-label', (enabled ? 'إيقاف' : 'تفعيل') + ' إشعار أذان ' + prayer.name);
+  button.setAttribute('aria-label', (enabled ? 'إيقاف' : 'تفعيل') + (window.mihrabLocale?.fragment(' إشعار أذان ') ?? ' إشعار أذان ') + prayer.name);
   button.innerHTML =
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>' +
     (enabled ? '' : '<path d="m3 3 18 18"/>') +
@@ -346,7 +345,7 @@ function addPrayerNoticeButton(card, prayer, isFriday) {
       });
       renderSettingsForm(res.config, null);
       renderPrayerTimes(res.prayerData);
-      showSuccessFeedback((!enabled ? 'تم تفعيل' : 'تم إيقاف') + ' إشعار ' + prayer.name);
+      showSuccessFeedback((!enabled ? 'تم تفعيل' : 'تم إيقاف') + (window.mihrabLocale?.fragment(' إشعار ') ?? ' إشعار ') + prayer.name);
     } catch (error) {
       button.disabled = false;
       showOperationResultModal({
@@ -358,15 +357,32 @@ function addPrayerNoticeButton(card, prayer, isFriday) {
   });
   card.append(button);
 }
+function updatePrayersLocationButtonState() {
+  const btn = document.getElementById('btn-prayers-location-sync');
+  if (!btn) return;
+  const loc = typeof state !== 'undefined' ? state.config?.location : null;
+  const synced = Boolean(loc?.source === 'device' || loc?.verified === true);
+  btn.classList.toggle('is-synced', synced);
+  btn.classList.toggle('is-unsynced', !synced);
+  const label = btn.querySelector('.prayers-location-label');
+  if (label) label.textContent = synced ? 'الموقع مزامن' : 'الموقع غير مزامن';
+}
 function initializePrayerPageControls() {
- document.getElementById('btn-auto-location').addEventListener('click',async event=>{
-  const button=event.currentTarget;button.disabled=true;
+ async function runPreciseLocationSync(button) {
+  button.disabled = true;
   try{const result=await window.mihrabApi.detectLocation();if(!result.success)throw Error(result.error);
-   const res=await window.mihrabApi.saveSettings({location:{...result.location,autoDetect:true,autoUpdate:true,source:'device'}});
-   renderSettingsForm(res.config,null);renderPrayerTimes(res.prayerData);renderQuranState(res.quranState);showSuccessFeedback('تم تحديث موقعك ومواقيت الصلاة.');
+   const res=await window.mihrabApi.saveSettings({location:{...result.location,autoDetect:true,autoUpdate:true,source:'device',verified:true}});
+   renderSettingsForm(res.config,null);renderPrayerTimes(res.prayerData);renderQuranState(res.quranState);
+   updatePrayersLocationButtonState();
+   showSuccessFeedback('تم تحديث موقعك الدقيق ومواقيت الصلاة.');
   }catch(error){showOperationResultModal({success:false,title:'تعذر تحديث الموقع',summary:error.message});}finally{button.disabled=false;}
- });
-
+ }
+ document.getElementById('btn-auto-location')?.addEventListener('click', event => runPreciseLocationSync(event.currentTarget));
+ const prayersLocBtn = document.getElementById('btn-prayers-location-sync');
+ if (prayersLocBtn) {
+  updatePrayersLocationButtonState();
+  prayersLocBtn.addEventListener('click', () => runPreciseLocationSync(prayersLocBtn));
+ }
 }
 
 const settingsDraftBaselines = new Map();
@@ -535,8 +551,16 @@ let resourceStats = null,
   resourceRange = resourceViewPreferences.range,
   resourceBusy = false,
   pendingDataDeletion = null;
-const networkPolicyCategories = ['youtube','hadith','prayer','location','other'];
-const resourceCategoryNames = {android: 'إجمالي التطبيق — رفع وتنزيل'};
+const networkPolicyCategories = ['youtube','hadith','prayer','location','recitation','assistant','other'];
+const resourceCategoryNames = {
+  android: 'إجمالي التطبيق — رفع وتنزيل',
+  recitation: 'تحميل تلاوة القرآن',
+  assistant: 'محادثات المساعد عبر مزوّد خارجي',
+};
+function resourceCategoryLabel(key) {
+  const k = 'usage.category.' + key;
+  return window.mihrabLocale?.has?.(k) ? window.mihrabLocale.t(k) : (resourceCategoryNames[key] || key);
+}
 function formatResourceBytes(bytes, base = 1024) {
   const n = Math.max(0, Number(bytes) || 0);
   if (n < base) return n + ' B';
@@ -550,7 +574,7 @@ function resourcePolicyFromForm() {
     categories: Object.fromEntries(
       networkPolicyCategories.map((key) => [
         key,
-        document.getElementById('network-' + key).checked,
+        document.getElementById('network-' + key)?.checked ?? true,
       ]),
     ),
   };
@@ -559,8 +583,10 @@ function renderResourcePolicy(config) {
   const n = config.network || {};
   document.getElementById('network-enabled').checked = n.enabled !== false;
   restoreResourceView(config);
-  for (const key of networkPolicyCategories)
-    document.getElementById('network-' + key).checked = n.categories?.[key] !== false;
+  for (const key of networkPolicyCategories) {
+    const el = document.getElementById('network-' + key);
+    if (el) el.checked = n.categories?.[key] !== false;
+  }
   syncResourceSettings();
 }
 function syncResourceSettings() {
@@ -806,7 +832,7 @@ function renderUsageChart() {
     tooltip.append(total);
     for (const key of Object.keys(resourceCategoryNames)) {
       const row = document.createElement('p');
-      row.textContent = window.mihrabLocale.t('usage.row', { label: window.mihrabLocale.t('usage.category.' + key), amount: p.known ? resourceAmount(p.values[key] || 0) : window.mihrabLocale.t('usage.missing') });
+      row.textContent = window.mihrabLocale.t('usage.row', { label: resourceCategoryLabel(key), amount: p.known ? resourceAmount(p.values[key] || 0) : window.mihrabLocale.t('usage.missing') });
       tooltip.append(row);
     }
     tooltip.hidden = false;
@@ -857,7 +883,7 @@ function renderUsageChart() {
   for (const key of Object.keys(resourceCategoryNames)) {
     const row = document.createElement('p');
     row.textContent =
-      window.mihrabLocale.t('usage.row', { label: window.mihrabLocale.t('usage.category.' + key), amount: resourceAmount(samples.reduce((sum, p) => sum + (p.values[key] || 0), 0)) });
+      window.mihrabLocale.t('usage.row', { label: resourceCategoryLabel(key), amount: resourceAmount(samples.reduce((sum, p) => sum + (p.values[key] || 0), 0)) });
     host.append(row);
   }
 }
@@ -907,33 +933,42 @@ function initializeResourceHelp() {
   });
 }
 
-async function refreshResourceStats() {
-  if (resourceBusy) return;
+let resourceRefreshQueued = false;
+async function refreshResourceStats(silent = false) {
+  if (resourceBusy) {
+    resourceRefreshQueued = true;
+    return;
+  }
   resourceBusy = true;
   const status = document.getElementById('resource-action-status');
-  status.textContent = 'جارٍ حساب المساحة…';
+  if (!silent && !resourceStats && status) status.textContent = 'جارٍ حساب المساحة…';
   try {
     resourceStats = await window.mihrabApi.getResourceStats();
     document.getElementById('disk-measurement-note').textContent=resourceStats.measurement||'';
     renderStorageComposition(resourceStats.disk);
     document.getElementById('memory-used').textContent = formatResourceBytes(resourceStats.memory);
     renderUsageChart();
-    status.textContent = '';
+    if (!silent && status && status.textContent === 'جارٍ حساب المساحة…') status.textContent = '';
   } catch (error) {
-    status.textContent = error.message;
+    if (!silent && status) status.textContent = error.message;
   } finally {
     resourceBusy = false;
+    if (resourceRefreshQueued) {
+      resourceRefreshQueued = false;
+      setTimeout(() => refreshResourceStats(true), 150);
+    }
   }
 }
 function initializeResourceSettings() {
   setInterval(()=>{
-    if (!document.hidden && document.getElementById('resource-general-settings').checkVisibility()) refreshResourceStats();
-  },10000);
+    const el = document.getElementById('resource-general-settings');
+    if (!document.hidden && el && (typeof el.checkVisibility === 'function' ? el.checkVisibility() : el.offsetParent !== null)) refreshResourceStats(true);
+  },2500);
+  window.mihrabApi.onResourcesUpdated?.(() => refreshResourceStats(true));
   initializeResourceHelp();
   document
     .querySelector('[data-settings-section=resources]')
-    .addEventListener('click', refreshResourceStats);
-  document.getElementById('btn-refresh-resources').addEventListener('click', refreshResourceStats);
+    .addEventListener('click', () => refreshResourceStats(false));
   document.getElementById('network-show-chart').addEventListener('change', () => {
     resourceViewPreferences.showChart = document.getElementById('network-show-chart').checked;
     saveResourceViewPreferences();

@@ -5,7 +5,7 @@
  * قبل إرسال أي طلب شبكي.
  */
 
-const CATEGORIES = ['youtube', 'hadith', 'prayer', 'location', 'other'];
+const CATEGORIES = ['youtube', 'hadith', 'prayer', 'location', 'recitation', 'assistant', 'other'];
 
 function policy(config = {}) {
   const n = config.network || {};
@@ -20,12 +20,15 @@ function policy(config = {}) {
 
 function allowed(config, category) {
   const p = policy(config);
-  return p.enabled && p.categories[category] !== false;
+  const effective = category === 'recitation' ? 'other' : category;
+  return p.enabled && p.categories[effective] !== false;
 }
 
 function categoryFor(url) {
   try {
-    const h = new URL(url).hostname.toLowerCase();
+    const parsed = new URL(url);
+    const h = parsed.hostname.toLowerCase();
+    const p = parsed.pathname.toLowerCase();
     if (
       /(^|\.)(youtube\.com|youtu\.be|ytimg\.com|googlevideo\.com|youtube-nocookie\.com|ggpht\.com)$/.test(
         h
@@ -38,6 +41,17 @@ function categoryFor(url) {
       return 'prayer';
     }
     if (['ipwho.is', 'ip-api.com', 'freeipapi.com', 'ipapi.co'].includes(h)) return 'location';
+    if (
+      (h === 'github.com' && p.includes('/mihrab-app/releases/download/') && (p.endsWith('.opus') || p.endsWith('fatiha.json'))) ||
+      ((h === 'objects.githubusercontent.com' || h === 'release-assets.githubusercontent.com') && p.endsWith('.opus'))
+    ) {
+      return 'recitation';
+    }
+    if (
+      ['api.openai.com', 'openrouter.ai', 'generativelanguage.googleapis.com', 'api.groq.com', 'api.deepseek.com', 'api.anthropic.com'].includes(h)
+    ) {
+      return 'assistant';
+    }
     return 'other';
   } catch {
     return 'other';

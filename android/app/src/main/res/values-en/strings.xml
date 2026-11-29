@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_description">Mihrab: Next prayer, its time, and remaining time from saved prayer times.</string>
+    <string name="widget_preview">Mihrab · Preview</string>
+    <string name="widget_next_prayer">Next Prayer</string>
+    <string name="widget_example_prayer">Dhuhr prayer</string>
+    <string name="widget_remaining">Time remaining</string>
+    <string name="widget_elapsed">Time since Adhan</string>
+    <string name="widget_refresh">Open Mihrab to update prayer times</string>
+    <string name="app_name">Mihrab</string>
+    <string name="title_activity_main">Mihrab</string>
+</resources>

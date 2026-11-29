@@ -507,6 +507,7 @@ function installCustomSelect(select) {
 }
 
 function installDetailsMotion(details) {
+  if (details.id === 'hadith-library-drawer') return;
   const summary = details.querySelector(':scope > summary');
   let job = null,
     intendedOpen = details.open;

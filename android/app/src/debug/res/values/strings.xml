@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nabra speed-test build (debug): a distinct name next to the real app -->
+<resources>
+    <string name="app_name">محراب · نبرة</string>
+    <string name="title_activity_main">محراب · نبرة</string>
+</resources>

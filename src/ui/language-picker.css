@@ -1,0 +1,107 @@
+
+.language-trigger, .language-choices button {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.language-trigger {
+  display: grid;
+  position: relative;
+  align-items: center;
+  inline-size: min(100%, 21rem);
+  min-block-size: 54px;
+  padding: .4rem .7rem;
+  margin-inline: auto;
+  gap: .35rem;
+}
+.language-trigger > svg { position: absolute; inset-inline-end: .7rem; }
+#mihrab-language-label { text-align: center; }
+.language-selection, .language-choices button {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: .4rem;
+}
+.language-names { display: grid; justify-items: center; text-align: center; line-height: 1.35; }
+.language-names strong, .language-names small { overflow-wrap: anywhere; }
+.language-names small { color: var(--text-secondary); font-size: .8em; }
+.language-flag { inline-size: 2rem; block-size: 2rem; object-fit: cover; border-radius: 50%; }
+.language-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  block-size: fit-content;
+  box-sizing: border-box;
+  inline-size: min(27rem, calc(100% - 1.5rem));
+  max-block-size: min(48rem, calc(100dvh - 2rem));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.2rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+.language-dialog::backdrop { background: #0008; }
+.language-pane { display: flex; flex-direction: column; max-block-size: inherit; }
+.language-pane header {
+  display: grid;
+  grid-template-columns: 2rem 1fr 2rem;
+  align-items: center;
+  padding: .6rem .75rem;
+  background: var(--accent-primary);
+  color: var(--on-accent);
+}
+.language-pane h2 { grid-column: 2; text-align: center; margin: 0; font-size: 1.1rem; }
+.language-dialog-close {
+  font: inherit;
+  font-size: 1.3rem;
+  color: inherit;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.language-choices {
+  display: grid;
+  gap: .35rem;
+  padding: .7rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.language-choices button { min-block-size: 54px; padding: .4rem .7rem; }
+.language-choices button:is(:hover, [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--accent-primary) 20%, var(--bg-secondary));
+  border-color: var(--accent-primary);
+}
+.language-shortcut {
+  position: fixed;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--accent-primary);
+  cursor: pointer;
+}
+
+#btn-floating-language {
+  top: calc(8px + var(--safe-top));
+  left: calc(max(12px, var(--safe-left)) + 48px);
+  width: 40px;
+  height: 40px;
+}
+:root[dir="ltr"] #btn-project-info { left: auto !important; right: max(12px, var(--safe-right)) !important; }
+:root[dir="ltr"] #btn-floating-language { left: auto; right: calc(max(12px, var(--safe-right)) + 48px); }
+:is(#btn-project-info, #btn-floating-language) > .control-tooltip {
+  inset: calc(100% + 8px) auto auto;
+  inset-inline-end: 0;
+  transform: none;
+  text-align: start;
+}
+:is(#btn-project-info, #btn-floating-language):is(:hover, :focus-visible) > .control-tooltip { transform: none; }
+:is(#btn-project-info, #btn-floating-language) > .control-tooltip::after { display: none; }

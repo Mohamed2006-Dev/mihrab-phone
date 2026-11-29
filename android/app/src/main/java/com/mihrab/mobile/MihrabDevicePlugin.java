@@ -15,7 +15,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-@CapacitorPlugin(name="MihrabDevice",permissions={@com.getcapacitor.annotation.Permission(alias="location",strings={android.Manifest.permission.ACCESS_COARSE_LOCATION}),@com.getcapacitor.annotation.Permission(alias="gallery",strings={android.Manifest.permission.WRITE_EXTERNAL_STORAGE})})
+@CapacitorPlugin(name="MihrabDevice",permissions={@com.getcapacitor.annotation.Permission(alias="location",strings={android.Manifest.permission.ACCESS_FINE_LOCATION,android.Manifest.permission.ACCESS_COARSE_LOCATION}),@com.getcapacitor.annotation.Permission(alias="gallery",strings={android.Manifest.permission.WRITE_EXTERNAL_STORAGE})})
 public class MihrabDevicePlugin extends Plugin {
     private boolean hasGps() {
         return getContext().getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LOCATION_GPS);
@@ -29,7 +29,8 @@ public class MihrabDevicePlugin extends Plugin {
     @PluginMethod public void getPermissionStates(PluginCall call){
         boolean fine=androidx.core.content.ContextCompat.checkSelfPermission(getContext(),android.Manifest.permission.ACCESS_FINE_LOCATION)==android.content.pm.PackageManager.PERMISSION_GRANTED;
         boolean coarse=androidx.core.content.ContextCompat.checkSelfPermission(getContext(),android.Manifest.permission.ACCESS_COARSE_LOCATION)==android.content.pm.PackageManager.PERMISSION_GRANTED;
-        JSObject out=new JSObject();out.put("location",hasGps() && (fine||coarse));out.put("notifications",androidx.core.app.NotificationManagerCompat.from(getContext()).areNotificationsEnabled());call.resolve(out);
+        boolean gps=hasGps();
+        JSObject out=new JSObject();out.put("location",gps && (fine||coarse));out.put("preciseLocation",gps && fine);out.put("notifications",androidx.core.app.NotificationManagerCompat.from(getContext()).areNotificationsEnabled());call.resolve(out);
     }
     @PluginMethod public void openNotificationSettings(PluginCall call){
         android.content.Intent intent;if(android.os.Build.VERSION.SDK_INT>=26){intent=new android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);intent.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,getContext().getPackageName());}else{intent=new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:"+getContext().getPackageName()));}getActivity().startActivity(intent);call.resolve();
@@ -38,8 +39,16 @@ public class MihrabDevicePlugin extends Plugin {
         if(android.os.Build.VERSION.SDK_INT>=24){android.net.ConnectivityManager manager=(android.net.ConnectivityManager)getContext().getSystemService(Context.CONNECTIVITY_SERVICE);networkCallback=new android.net.ConnectivityManager.NetworkCallback(){@Override public void onCapabilitiesChanged(android.net.Network n,android.net.NetworkCapabilities capabilities){publishNetwork(capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED));}@Override public void onLost(android.net.Network n){publishNetwork(false);}};manager.registerDefaultNetworkCallback(networkCallback);}
     }
     private android.net.ConnectivityManager.NetworkCallback networkCallback;
+    private com.google.android.play.core.appupdate.AppUpdateManager appUpdateManager;
+    private com.google.android.play.core.appupdate.AppUpdateInfo lastAppUpdateInfo;
+    private com.google.android.play.core.install.InstallStateUpdatedListener installStateListener;
+    private static final int PLAY_UPDATE_REQUEST_CODE = 1447;
     private void publishNetwork(boolean connected){JSObject out=new JSObject();out.put("connected",connected);notifyListeners("networkStatus",out);}
-    @Override protected void handleOnDestroy(){if(networkCallback!=null){android.net.ConnectivityManager manager=(android.net.ConnectivityManager)getContext().getSystemService(Context.CONNECTIVITY_SERVICE);manager.unregisterNetworkCallback(networkCallback);}super.handleOnDestroy();}
+    @Override protected void handleOnDestroy(){
+        if(networkCallback!=null){android.net.ConnectivityManager manager=(android.net.ConnectivityManager)getContext().getSystemService(Context.CONNECTIVITY_SERVICE);manager.unregisterNetworkCallback(networkCallback);}
+        if(appUpdateManager!=null&&installStateListener!=null){try{appUpdateManager.unregisterListener(installStateListener);}catch(Exception ignored){}}
+        super.handleOnDestroy();
+    }
     @PluginMethod public void renderHadithCard(PluginCall call){
       getActivity().runOnUiThread(()->{
         android.webkit.WebView view=new android.webkit.WebView(getContext());float density=getContext().getResources().getDisplayMetrics().density;int width=1200;
@@ -84,9 +93,21 @@ public class MihrabDevicePlugin extends Plugin {
         manager.getMemoryInfo(memory);
         String soc=Build.VERSION.SDK_INT>=31?Build.SOC_MODEL:Build.HARDWARE;
         if(soc==null || soc.trim().isEmpty() || soc.equalsIgnoreCase("unknown"))soc=Build.HARDWARE;
+        String manufacturer = Build.MANUFACTURER != null ? Build.MANUFACTURER.trim() : "";
+        String model = Build.MODEL != null ? Build.MODEL.trim() : "";
+        String fallbackModel = (!manufacturer.isEmpty() && !model.toLowerCase(java.util.Locale.ROOT).startsWith(manufacturer.toLowerCase(java.util.Locale.ROOT)))
+            ? (manufacturer + " " + model).trim() : model;
+        String friendlyName = null;
+        try {
+            if (Build.VERSION.SDK_INT >= 25) {
+                friendlyName = android.provider.Settings.Global.getString(getContext().getContentResolver(), android.provider.Settings.Global.DEVICE_NAME);
+            }
+        } catch (Exception ignored) {}
+        if (friendlyName == null || friendlyName.trim().isEmpty()) friendlyName = fallbackModel;
         JSObject result=new JSObject();
         result.put("processor",soc);
-        result.put("deviceModel",Build.MANUFACTURER+" "+Build.MODEL);
+        result.put("deviceModel",fallbackModel);
+        result.put("deviceName",friendlyName.trim());
         result.put("memoryGB",Math.round(memory.totalMem/107374182.4)/10.0);
         result.put("logicalCores",Runtime.getRuntime().availableProcessors());
         result.put("cpuMHz",0);
@@ -108,6 +129,28 @@ public class MihrabDevicePlugin extends Plugin {
             result.put("safeBottom",bars.bottom/density);
         }
         call.resolve(result);
+    }
+
+    @PluginMethod
+    public void setPerformanceTier(PluginCall call) {
+        String tier = call.getString("tier", "balanced");
+        android.app.Activity activity = getActivity();
+        if (!(activity instanceof MainActivity)) {
+            JSObject fallback = new JSObject();
+            fallback.put("tier", tier);
+            fallback.put("appliedRefreshRate", 60);
+            fallback.put("maxRefreshRate", 60);
+            call.resolve(fallback);
+            return;
+        }
+        activity.runOnUiThread(() -> {
+            float[] rates = ((MainActivity) activity).applyDisplayRefreshRate(tier);
+            JSObject out = new JSObject();
+            out.put("tier", tier);
+            out.put("appliedRefreshRate", Math.round(rates[0]));
+            out.put("maxRefreshRate", Math.round(rates[1]));
+            call.resolve(out);
+        });
     }
 
     private long bytes(java.io.File file, String root) throws java.io.IOException {
@@ -200,7 +243,23 @@ public class MihrabDevicePlugin extends Plugin {
                     intent.putExtra(android.content.Intent.EXTRA_TEXT,call.getString("body",mail.getBody()));
                     try{intent.setPackage("com.google.android.gm");getActivity().startActivity(intent);}
                     catch(android.content.ActivityNotFoundException missing){intent.setPackage(null);getActivity().startActivity(intent);}
-                }else{intent=new android.content.Intent(android.content.Intent.ACTION_VIEW,uri);getActivity().startActivity(intent);}
+                }else{
+                    String host=uri.getHost()!=null?uri.getHost().toLowerCase(java.util.Locale.ROOT):"";
+                    boolean isPayPal="paypal.com".equals(host)||"www.paypal.com".equals(host)||"paypal.me".equals(host)||"www.paypal.me".equals(host);
+                    intent=new android.content.Intent(android.content.Intent.ACTION_VIEW,uri);
+                    intent.addCategory(android.content.Intent.CATEGORY_BROWSABLE);
+                    if(isPayPal){
+                        try{
+                            android.content.Intent appIntent=new android.content.Intent(android.content.Intent.ACTION_VIEW,uri);
+                            appIntent.setPackage("com.paypal.android.p2pmobile");
+                            getActivity().startActivity(appIntent);
+                        }catch(android.content.ActivityNotFoundException missing){
+                            getActivity().startActivity(intent);
+                        }
+                    }else{
+                        getActivity().startActivity(intent);
+                    }
+                }
                 JSObject result=new JSObject();result.put("opened",true);call.resolve(result);
             }catch(android.content.ActivityNotFoundException error){call.reject("لا يوجد تطبيق مناسب لفتح الرابط. ثبّت تطبيق بريد لإرسال الرسالة.");}
              catch(Exception error){call.reject("تعذر فتح الرابط في التطبيق الخارجي.",error);}
@@ -238,6 +297,164 @@ public class MihrabDevicePlugin extends Plugin {
                 JSObject result=new JSObject();result.put("supported",supported);result.put("requested",requested);call.resolve(result);
             }catch(Exception error){call.reject("تعذر طلب إضافة ويدجت المواقيت.",error);}
         });
+    }
+
+    private void ensureInstallListener() {
+        if (appUpdateManager == null || installStateListener != null) return;
+        installStateListener = state -> {
+            int status = state.installStatus();
+            JSObject ev = new JSObject();
+            if (status == com.google.android.play.core.install.model.InstallStatus.DOWNLOADING) {
+                long total = state.totalBytesToDownload();
+                long done = state.bytesDownloaded();
+                int pct = total > 0 ? (int) Math.min(100, Math.round((done * 100.0) / total)) : 0;
+                ev.put("phase", "downloading");
+                ev.put("percent", pct);
+                notifyListeners("playUpdateStatus", ev);
+            } else if (status == com.google.android.play.core.install.model.InstallStatus.DOWNLOADED) {
+                ev.put("phase", "downloaded");
+                ev.put("percent", 100);
+                notifyListeners("playUpdateStatus", ev);
+            } else if (status == com.google.android.play.core.install.model.InstallStatus.INSTALLED
+                    || status == com.google.android.play.core.install.model.InstallStatus.CANCELED
+                    || status == com.google.android.play.core.install.model.InstallStatus.FAILED) {
+                ev.put("phase", "idle");
+                notifyListeners("playUpdateStatus", ev);
+            }
+        };
+        appUpdateManager.registerListener(installStateListener);
+    }
+
+    @PluginMethod public void checkPlayUpdate(PluginCall call) {
+        try {
+            if (appUpdateManager == null) {
+                appUpdateManager = com.google.android.play.core.appupdate.AppUpdateManagerFactory.create(getContext());
+            }
+            ensureInstallListener();
+            appUpdateManager.getAppUpdateInfo().addOnSuccessListener(info -> {
+                lastAppUpdateInfo = info;
+                int availability = info.updateAvailability();
+                int installStatus = info.installStatus();
+                JSObject out = new JSObject();
+                out.put("supported", true);
+                if (installStatus == com.google.android.play.core.install.model.InstallStatus.DOWNLOADED) {
+                    out.put("available", true);
+                    out.put("phase", "downloaded");
+                    out.put("availableVersionCode", info.availableVersionCode());
+                } else if (availability == com.google.android.play.core.install.model.UpdateAvailability.UPDATE_AVAILABLE
+                        && info.isUpdateTypeAllowed(com.google.android.play.core.install.model.AppUpdateType.FLEXIBLE)) {
+                    out.put("available", true);
+                    out.put("phase", "available");
+                    out.put("availableVersionCode", info.availableVersionCode());
+                } else {
+                    out.put("available", false);
+                    out.put("phase", "idle");
+                }
+                call.resolve(out);
+            }).addOnFailureListener(err -> {
+                JSObject out = new JSObject();
+                out.put("supported", false);
+                out.put("available", false);
+                out.put("phase", "idle");
+                call.resolve(out);
+            });
+        } catch (Exception err) {
+            JSObject out = new JSObject();
+            out.put("supported", false);
+            out.put("available", false);
+            out.put("phase", "idle");
+            call.resolve(out);
+        }
+    }
+
+    @PluginMethod public void startPlayUpdate(PluginCall call) {
+        android.app.Activity activity = getActivity();
+        if (activity == null || appUpdateManager == null || lastAppUpdateInfo == null) {
+            JSObject out = new JSObject();
+            out.put("started", false);
+            call.resolve(out);
+            return;
+        }
+        activity.runOnUiThread(() -> {
+            try {
+                ensureInstallListener();
+                boolean started = appUpdateManager.startUpdateFlowForResult(
+                    lastAppUpdateInfo,
+                    activity,
+                    com.google.android.play.core.appupdate.AppUpdateOptions.newBuilder(
+                        com.google.android.play.core.install.model.AppUpdateType.FLEXIBLE
+                    ).build(),
+                    PLAY_UPDATE_REQUEST_CODE
+                );
+                JSObject out = new JSObject();
+                out.put("started", started);
+                call.resolve(out);
+            } catch (Exception err) {
+                JSObject out = new JSObject();
+                out.put("started", false);
+                call.resolve(out);
+            }
+        });
+    }
+
+    @PluginMethod public void completePlayUpdate(PluginCall call) {
+        if (appUpdateManager == null) {
+            JSObject out = new JSObject();
+            out.put("completed", false);
+            call.resolve(out);
+            return;
+        }
+        try {
+            appUpdateManager.completeUpdate().addOnCompleteListener(task -> {
+                JSObject out = new JSObject();
+                out.put("completed", task.isSuccessful());
+                call.resolve(out);
+            });
+        } catch (Exception err) {
+            JSObject out = new JSObject();
+            out.put("completed", false);
+            call.resolve(out);
+        }
+    }
+
+    @PluginMethod public void requestInAppReview(PluginCall call) {
+        android.app.Activity activity = getActivity();
+        if (activity == null) {
+            JSObject out = new JSObject();
+            out.put("launched", false);
+            call.resolve(out);
+            return;
+        }
+        try {
+            com.google.android.play.core.review.ReviewManager manager =
+                com.google.android.play.core.review.ReviewManagerFactory.create(getContext());
+            manager.requestReviewFlow().addOnCompleteListener(task -> {
+                if (!task.isSuccessful()) {
+                    JSObject out = new JSObject();
+                    out.put("launched", false);
+                    call.resolve(out);
+                    return;
+                }
+                com.google.android.play.core.review.ReviewInfo reviewInfo = task.getResult();
+                activity.runOnUiThread(() -> {
+                    try {
+                        manager.launchReviewFlow(activity, reviewInfo).addOnCompleteListener(flow -> {
+                            JSObject out = new JSObject();
+                            out.put("launched", true);
+                            call.resolve(out);
+                        });
+                    } catch (Exception err) {
+                        JSObject out = new JSObject();
+                        out.put("launched", false);
+                        call.resolve(out);
+                    }
+                });
+            });
+        } catch (Exception err) {
+            JSObject out = new JSObject();
+            out.put("launched", false);
+            call.resolve(out);
+        }
     }
 
 }

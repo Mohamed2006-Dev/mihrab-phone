@@ -10,7 +10,32 @@ function protocolMismatch(){
 }
 
 class MobileLocalSync {
-  constructor(api, native){this.api=api;this.native=native;this.running=false;this.incompatiblePeers=new Set();this.ready=this.load();}
+  constructor(api, native){this.api=api;this.native=native;this.running=false;this.activeTask=Promise.resolve();this.incompatiblePeers=new Set();this.deviceNamePromise=null;this.ready=this.load();}
+  async waitIdle(){
+    while(this.running){
+      try{await this.activeTask;}catch{}
+    }
+  }
+  runExclusive(fn){
+    const run=(async()=>{
+      this.running=true;
+      try{return await fn();}
+      finally{this.running=false;}
+    })();
+    this.activeTask=run.catch(()=>{});
+    return run;
+  }
+  async getDeviceName(){
+    if(!this.deviceNamePromise){
+      this.deviceNamePromise=(async()=>{
+        try{
+          const info=await window.MihrabNative?.DeviceInfo?.getInfo?.();
+          return Contract.cleanDeviceName(info?.deviceName||info?.deviceModel);
+        }catch{return undefined;}
+      })();
+    }
+    return this.deviceNamePromise;
+  }
   async load(){
     const result=await this.native.loadState();
     this.state=result.state?JSON.parse(result.state):{phoneId:id(),links:[]};
@@ -18,7 +43,7 @@ class MobileLocalSync {
     this.recoveredStore=result.recovered===true;
   }
   persist(){return this.native.saveState({state:JSON.stringify(this.state)});}
-  async status(){await this.ready;return {recoveredStore:this.recoveredStore===true,autoSync:this.state.autoSync!==false,links:this.state.links.map(({host,link,last,conflicts,details})=>({host,link:{...link,token:undefined},last,conflicts,details,protocolMismatch:this.incompatiblePeers.has(link.desktopId)})),candidate:this.candidate?.code};}
+  async status(){await this.ready;return {recoveredStore:this.recoveredStore===true,autoSync:this.state.autoSync!==false,links:this.state.links.map(({host,desktopName,link,last,conflicts,details})=>({host,desktopName:desktopName||null,link:{...link,token:undefined},last,conflicts,details,protocolMismatch:this.incompatiblePeers.has(link.desktopId)})),candidate:this.candidate?.code,candidateName:this.candidate?.desktopName||null};}
   async setAutoSync(enabled){
     await this.ready;
     if(typeof enabled!=='boolean')throw Error('قيمة المزامنة التلقائية غير صالحة.');
@@ -30,8 +55,9 @@ class MobileLocalSync {
     return this.status();
   }
   async request(peer,route,body){
+    const deviceName=await this.getDeviceName();
     const result=await this.native.exchange({host:peer.host,pin:peer.pin,token:peer.link?.token,
-      route,body:JSON.stringify({...body,version:Contract.LINK_VERSION,protocolVersion:Contract.PROTOCOL_VERSION})});
+      route,body:JSON.stringify({...body,...(deviceName?{deviceName}:{}),version:Contract.LINK_VERSION,protocolVersion:Contract.PROTOCOL_VERSION})});
     let reply;
     try{reply=JSON.parse(result.body);}catch{ /* Unreadable replies cannot establish compatibility. */ }
     if(reply?.error==='protocol_version'||
@@ -58,7 +84,8 @@ class MobileLocalSync {
       (direction!=='phone-to-desktop'||this.state.links.some(peer=>peer.link.direction!=='phone-to-desktop')))
       throw Error('يمكن ربط عدة حواسيب فقط عند الإرسال من الهاتف.');
     const response=await this.request(offer,'/pair',{invitation:offer.invitation,phoneId:this.state.phoneId,direction,groups});
-    this.candidate={...offer,code:response.code,until:Date.now()+120000,direction,groups};
+    const desktopName=Contract.cleanDeviceName(response.desktopName||offer.desktopName);
+    this.candidate={...offer,...(desktopName?{desktopName}:{}),code:response.code,until:Date.now()+120000,direction,groups};
     return this.status();
   }
   async finish(){
@@ -78,7 +105,8 @@ class MobileLocalSync {
     if(link.desktopId!==offer.desktopId||link.phoneId!==this.state.phoneId||
       link.direction!==offer.direction||!Contract.same(link.groups,offer.groups)||!/^[\w-]{43}$/.test(link.token||''))
       throw Error('تغيّرت صلاحيات الدعوة.');
-    const peer={host:offer.host,pin:offer.pin,link,sequence:0};
+    const desktopName=Contract.cleanDeviceName(response.desktopName||offer.desktopName);
+    const peer={host:offer.host,...(desktopName?{desktopName}:{}),pin:offer.pin,link,sequence:0};
     this.state.links.push(peer);
     try{await this.persist();}
     catch(error){
@@ -93,46 +121,45 @@ class MobileLocalSync {
   cancel(){this.candidate=null;return this.status();}
   async configure(desktopId,direction,groups){
     await this.ready;
-    if(this.running)throw Error('انتظر انتهاء النقل الجاري.');
+    await this.waitIdle();
     const peer=this.state.links.find(item=>item.link.desktopId===desktopId);
     if(!peer)throw Error('الحاسوب غير مرتبط.');
     if(this.state.links.length>1&&direction!=='phone-to-desktop')throw Error('مع عدة حواسيب، الاتجاه المتاح من الهاتف فقط.');
     Contract.validateLink({...peer.link,direction,groups});
     const previous={direction:peer.link.direction,groups:peer.link.groups};
-    this.running=true;
-    try {
+    await this.runExclusive(async()=>{
       const result=await this.request(peer,'/configure',{previous,direction,groups});
       if(!Contract.same(result,{direction,groups}))throw Error('رد إعدادات غير صالح.');
       peer.link={...peer.link,...result};
       delete peer.outbox;
       delete peer.applied;
       delete peer.details;
+      delete peer.conflicts;
+      delete peer.resolution;
       await this.persist();
-    } finally {this.running=false;}
-    return this.tick({automatic:true});
+    });
+    return this.tick({desktopId});
   }
   async dropLocation(desktopId){
     await this.ready;
-    if(this.running)throw Error('انتظر انتهاء النقل الجاري.');
+    await this.waitIdle();
     const peer=this.state.links.find(item=>item.link.desktopId===desktopId);
     if(!peer?.link.groups.includes('location')||peer.link.groups.length<=1)throw Error('افصل الربط لإيقاف مشاركة الموقع.');
-    this.running=true;
-    try{
+    return this.runExclusive(async()=>{
       const result=await this.request(peer,'/drop-location',{});
       const expected=peer.link.groups.filter(group=>group!=='location');
       if(!Contract.same(expected,result.groups))throw Error('رد صلاحيات غير صالح.');
       peer.link.groups=expected;
       await this.persist();
       return this.status();
-    }finally{this.running=false;}
+    });
   }
   async unlink(desktopId){
     await this.ready;
-    if(this.running)throw Error('انتظر انتهاء النقل الجاري.');
+    await this.waitIdle();
     const peer=this.state.links.find(item=>item.link.desktopId===desktopId);
     if(!peer)return this.status();
-    this.running=true;
-    try{
+    return this.runExclusive(async()=>{
       const previous=this.state;
       this.state={...previous,links:previous.links.filter(item=>item!==peer),
         pendingUnlinks:[...(previous.pendingUnlinks||[]),{host:peer.host,pin:peer.pin,link:peer.link}]};
@@ -141,7 +168,7 @@ class MobileLocalSync {
       this.incompatiblePeers.delete(desktopId);
       await this.flushUnlinks();
       return this.status();
-    }finally{this.running=false;}
+    });
   }
   async flushUnlinks(){
     for(const peer of this.state.pendingUnlinks||[]){
@@ -159,13 +186,17 @@ class MobileLocalSync {
   }
   async tick({automatic=false,statusOnly=false,desktopId,resolution}={}){
     await this.ready;
+    if(!automatic&&!statusOnly){
+      await this.waitIdle();
+    }else if(this.running){
+      return this.status();
+    }
     if(resolution){
       const peer=this.state.links.find(item=>item.link.desktopId===desktopId);
       if(peer){peer.resolution=resolution;await this.persist();}
     }
-    if(this.running||(!this.state.links.length&&!this.state.pendingUnlinks?.length))return this.status();
-    this.running=true;
-    try{
+    if(!this.state.links.length&&!this.state.pendingUnlinks?.length)return this.status();
+    const state=await this.runExclusive(async()=>{
       if(!statusOnly)await this.flushUnlinks();
       const revoked=[];
       let compatibilityChanged=false;
@@ -173,9 +204,12 @@ class MobileLocalSync {
         if(desktopId&&peer.link.desktopId!==desktopId)continue;
         try{
           // Verify the pinned peer before sending an outbox or reading local data.
-          await this.request(peer,'/status',{});
+          const statusReply=await this.request(peer,'/status',{});
+          const remoteName=Contract.cleanDeviceName(statusReply?.desktopName);
+          let nameUpdated=false;
+          if(remoteName&&remoteName!==peer.desktopName){peer.desktopName=remoteName;nameUpdated=true;}
           compatibilityChanged=this.incompatiblePeers.delete(peer.link.desktopId)||compatibilityChanged;
-          if(statusOnly)continue;
+          if(statusOnly){if(nameUpdated){try{await this.persist();}catch{}}continue;}
           const config=this.configForSync();
           const shareLocation=Contract.locationAllowed(peer.link);
           const scope=!peer.resolution&&automatic&&this.state.autoSync===false?'location':'all';
@@ -185,7 +219,7 @@ class MobileLocalSync {
           const system=shareLocation?await window.MihrabNative.DeviceInfo.getPermissionStates():null;
           const groups={};
           for(const group of selected)
-            groups[group]=group==='location'?Contract.phoneLocation({...config,location:{...this.api.prayerEngine.getLocation(),source:config.location?.source||(config.location?.autoDetect===false?'manual':null)}},Boolean(system?.location)):Contract.project(config,group);
+            groups[group]=group==='location'?Contract.phoneLocation({...config,location:{...this.api.prayerEngine.getLocation(),...config.location,source:config.location?.source||(config.location?.autoDetect===false?'manual':null)}},Boolean(system?.location),Boolean(system?.preciseLocation)):Contract.project(config,group);
           if(scope==='location'&&!groups.location)continue;
           if(peer.outbox&&(peer.outbox.protocolVersion!==Contract.PROTOCOL_VERSION||
             peer.outbox.groups.location&&!shareLocation))delete peer.outbox;
@@ -242,8 +276,8 @@ class MobileLocalSync {
       try{await this.persist();}
       catch(error){this.state.links=previous;throw error;}
       if(revoked.length)this.api.events.emit('app:sync-link-revoked');
-    }finally{this.running=false;}
-    const state=await this.status();
+      return this.status();
+    });
     if(!statusOnly)this.api.events.emit('app:sync-conflicts',state);
     return state;
   }

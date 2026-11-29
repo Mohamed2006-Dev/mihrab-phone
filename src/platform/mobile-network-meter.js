@@ -3,6 +3,19 @@ class MobileNetworkMeter {
   constructor(storage, readCounters, now = () => new Date()) {
     this.storage = storage; this.readCounters = readCounters; this.now = now;
     this.state = storage.readJsonSafe('network-usage', null) || {version: 1, since: null, days: {}, hours: {}, baseline: null};
+    this.onChange = null;
+  }
+  record(category, bytes) {
+    const amount = Math.max(0, Number(bytes) || 0);
+    if (!amount) return;
+    const date = this.now(), iso = date.toISOString();
+    this.state.since ||= iso;
+    for (const [table, key] of [[this.state.days, iso.slice(0,10)], [this.state.hours, iso.slice(0,13)]]) {
+      table[key] ||= {};
+      table[key][category] = (table[key][category] || 0) + amount;
+    }
+    this.storage.writeJsonSafe('network-usage', this.state);
+    try { if (typeof this.onChange === 'function') this.onChange('network'); } catch {}
   }
   sample() {
     if (this.pending) return this.pending;

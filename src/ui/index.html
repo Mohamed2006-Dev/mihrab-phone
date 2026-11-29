@@ -9,21 +9,134 @@
 <link href="./styles/structural.css" rel="stylesheet"/>
 <link href="./style.css" rel="stylesheet"/>
 <link href="./styles/mobile.css" rel="stylesheet"/>
-<link rel="stylesheet" href="./release101.css"><link rel="stylesheet" href="./quran-reader.css"><link rel="stylesheet" href="./settings-refresh.css"></head>
+<link rel="icon" type="image/png" href="./assets/app-icon.png"/><link rel="stylesheet" href="./release101.css"><link rel="stylesheet" href="./quran-reader.css"><link href="./language-picker.css" rel="stylesheet">
+<link rel="stylesheet" href="./recitation.css"><link rel="stylesheet" href="./settings-refresh.css"><link rel="stylesheet" href="./about-refresh.css">
+  <link rel="stylesheet" href="./qibla.css">
+</head>
 <body data-navigation="dock"><div id="app-boot" role="status" aria-live="polite"><div class="boot-brand"><img class="boot-logo" src="./assets/app-icon.png" alt="" width="106" height="106"><p class="boot-name"><!--i18n:ui.f54552d733efa914-->محراب</p><p class="boot-status" id="boot-status"><!--i18n:ui.f83b3d2aeacd64b4-->جارٍ تهيئة التطبيق…</p><button id="boot-retry" class="boot-retry" type="button" hidden><!--i18n:action.retry-->إعادة المحاولة</button></div><div class="boot-progress" role="progressbar" aria-label="جارٍ تحميل التطبيق"></div></div><script src="./webview-compat.js"></script><script src="./boot.js"></script>
 <div class="app-shell" data-navigation="dock">
 <!-- Sidebar. -->
 <aside aria-hidden="true" aria-label="القائمة الجانبية" class="sidebar" id="classic-sidebar" inert="">
 <div>
 <div class="brand-header">
-<div class="brand-logo"><svg aria-hidden="true" class="mosque-logo" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-<path d="M8 30h48v28H8z" fill="#d8bc7b"></path>
-<path d="M18 31c0-11 9-12 14-20 5 8 14 9 14 20" fill="#4fa88f" stroke="#215b53" stroke-width="2"></path>
-<path d="M28 58V43a4 4 0 0 1 8 0v15" fill="#184b43"></path>
-<path d="M6 20h8v38H6zm44 0h8v38h-8" fill="#e9d6a4"></path>
-<path d="m5 20 5-10 5 10m34 0 5-10 5 10" fill="#408b7d"></path>
-<path d="M32 6v6M2 59h60" stroke="#c4a156" stroke-width="3"></path>
-<path d="M34 2a4 4 0 1 0 4 5 4 4 0 0 1-4-5" fill="#d6b45e"></path></svg></div>
+<div class="brand-logo"><svg aria-hidden="true" class="mosque-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" >
+    <defs>
+      <clipPath id="sb_outerClip"><rect width="512" height="512" rx="120"/></clipPath>
+      <radialGradient id="sb_bg" cx="50%" cy="46%" r="74%" fx="50%" fy="40%">
+        <stop offset="0%" stop-color="#228E67"/>
+        <stop offset="36%" stop-color="#0E4A35"/>
+        <stop offset="76%" stop-color="#072219"/>
+        <stop offset="100%" stop-color="#03110B"/>
+      </radialGradient>
+      <radialGradient id="sb_mintHalo" cx="50%" cy="46%" r="48%">
+        <stop offset="0%" stop-color="#83F2C3" stop-opacity="0.34"/>
+        <stop offset="52%" stop-color="#25A372" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#072219" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="sb_zellige" width="64" height="64" patternUnits="userSpaceOnUse">
+        <path d="M32 0L64 32 32 64 0 32ZM9.4 9.4H54.6V54.6H9.4Z" fill="none" stroke="#85E8BE" stroke-opacity="0.068" stroke-width="0.9"/>
+        <circle cx="32" cy="32" r="4.5" fill="none" stroke="#E5BF60" stroke-opacity="0.055" stroke-width="0.7"/>
+      </pattern>
+      <linearGradient id="sb_goldLit" x1="12%" y1="0%" x2="88%" y2="100%">
+        <stop offset="0%" stop-color="#FFFDE8"/>
+        <stop offset="28%" stop-color="#F7DA82"/>
+        <stop offset="70%" stop-color="#D4A33A"/>
+        <stop offset="100%" stop-color="#9A6E18"/>
+      </linearGradient>
+      <linearGradient id="sb_goldRich" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F5D374"/>
+        <stop offset="50%" stop-color="#CD9B33"/>
+        <stop offset="100%" stop-color="#855C0F"/>
+      </linearGradient>
+      <linearGradient id="sb_plinthTop" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#CFA139"/>
+        <stop offset="32%" stop-color="#FFF5CC"/>
+        <stop offset="68%" stop-color="#F1CB6B"/>
+        <stop offset="100%" stop-color="#AC7D1D"/>
+      </linearGradient>
+      <linearGradient id="sb_plinthFace" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#966A14"/>
+        <stop offset="35%" stop-color="#DEB34C"/>
+        <stop offset="75%" stop-color="#B0801E"/>
+        <stop offset="100%" stop-color="#6F4C09"/>
+      </linearGradient>
+      <linearGradient id="sb_jadeArch" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#B4FAD9"/>
+        <stop offset="45%" stop-color="#5BD59E"/>
+        <stop offset="100%" stop-color="#1D7A54"/>
+      </linearGradient>
+      <linearGradient id="sb_niche" x1="50%" y1="0%" x2="50%" y2="100%">
+        <stop offset="0%" stop-color="#051B13"/>
+        <stop offset="38%" stop-color="#145C42"/>
+        <stop offset="82%" stop-color="#269168"/>
+        <stop offset="100%" stop-color="#0A2C20"/>
+      </linearGradient>
+      <radialGradient id="sb_noor" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="18%" stop-color="#FFF6C4" stop-opacity="0.96"/>
+        <stop offset="46%" stop-color="#F7C752" stop-opacity="0.52"/>
+        <stop offset="74%" stop-color="#6FE8B6" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#0D3C2B" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="sb_softBeam" cx="50%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#FFF7CE" stop-opacity="0.48"/>
+        <stop offset="48%" stop-color="#F6CE68" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#0D3C2B" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="sb_doorClip"><path d="M 167.50,442.08 L 167.50,302.84 C 144.84,288.63 143.90,270.37 143.90,252.10 C 143.90,190.65 204.43,158.82 256.00,142.36 C 307.57,158.82 368.10,190.65 368.10,252.10 C 368.10,270.37 367.16,288.63 344.50,302.84 L 344.50,442.08 Z"/></clipPath>
+    </defs>
+
+    <g clip-path="url(#sb_outerClip)">
+      
+        <rect width="512" height="512" fill="url(#sb_bg)"/>
+        <rect width="512" height="512" fill="url(#sb_zellige)"/>
+        <circle cx="256" cy="252" r="222" fill="url(#sb_mintHalo)"/>
+      
+
+      
+
+      <path d="M 81.36,479.84 A 174.64,12.98 0 1 0 430.64,479.84 A 174.64,12.98 0 1 0 81.36,479.84 Z" fill="#020D08" fill-opacity="0.68"/>
+      <path d="M 120.30,442.08 L 120.30,302.84 C 91.98,285.66 90.80,263.57 90.80,241.48 C 90.80,155.58 180.01,111.09 256.00,88.08 C 331.99,111.09 421.20,155.58 421.20,241.48 C 421.20,263.57 420.02,285.66 391.70,302.84 L 391.70,442.08 Z" fill="url(#sb_goldRich)"/>
+      <path d="M 256.00,88.08 C 180.01,111.09 90.80,155.58 90.80,241.48 C 90.80,263.57 91.98,285.66 120.30,302.84 L 120.30,442.08 L 256.00,442.08 Z" fill="url(#sb_goldLit)" fill-opacity="0.72"/>
+      <path d="M 120.30,442.08 L 120.30,302.84 C 91.98,285.66 90.80,263.57 90.80,241.48 C 90.80,155.58 180.01,111.09 256.00,88.08 C 331.99,111.09 421.20,155.58 421.20,241.48 C 421.20,263.57 420.02,285.66 391.70,302.84 L 391.70,442.08 Z" fill="none" stroke="#FFFCE8" stroke-opacity="0.56" stroke-width="2.12"/>
+      <path d="M 141.54,442.08 L 141.54,302.84 C 114.35,286.65 113.22,265.84 113.22,245.02 C 113.22,170.35 190.32,131.68 256.00,111.68 C 321.68,131.68 398.78,170.35 398.78,245.02 C 398.78,265.84 397.65,286.65 370.46,302.84 L 370.46,442.08 Z" fill="#041911"/>
+      <path d="M 154.52,442.08 L 154.52,302.84 C 129.60,287.64 128.56,268.10 128.56,248.56 C 128.56,180.50 197.38,145.25 256.00,127.02 C 314.62,145.25 383.44,180.50 383.44,248.56 C 383.44,268.10 382.40,287.64 357.48,302.84 L 357.48,442.08 Z" fill="url(#sb_jadeArch)"/>
+      <path d="M 167.50,442.08 L 167.50,302.84 C 144.84,288.63 143.90,270.37 143.90,252.10 C 143.90,190.65 204.43,158.82 256.00,142.36 C 307.57,158.82 368.10,190.65 368.10,252.10 C 368.10,270.37 367.16,288.63 344.50,302.84 L 344.50,442.08 Z" fill="url(#sb_niche)"/>
+
+      <g clip-path="url(#sb_doorClip)">
+        <path d="M 147.44,319.36 A 108.56,139.24 0 1 0 364.56,319.36 A 108.56,139.24 0 1 0 147.44,319.36 Z" fill="url(#sb_softBeam)"/>
+        <path d="M 152.16,258.00 A 103.84,103.84 0 1 0 359.84,258.00 A 103.84,103.84 0 1 0 152.16,258.00 Z" fill="url(#sb_noor)" fill-opacity="0.82"/>
+        <path d="M 154.52,439.72 Q 205.26,385.44 256.00,413.76 Q 306.74,385.44 357.48,439.72 Z" fill="url(#sb_goldLit)"/>
+        <path d="M 173.40,439.72 Q 214.70,401.96 256.00,425.56 Q 297.30,401.96 338.60,439.72 Z" fill="#07271B"/>
+        <path d="M 197.00,439.72 Q 226.50,418.48 256.00,433.82 Q 285.50,418.48 315.00,439.72 Z" fill="#6BE6B1" fill-opacity="0.65"/>
+      </g>
+
+      <path d="M 112.04,309.92 L 154.52,309.92 L 149.80,319.36 L 116.76,319.36 Z" fill="#041810" fill-opacity="0.55"/>
+      <path d="M 357.48,309.92 L 399.96,309.92 L 395.24,319.36 L 362.20,319.36 Z" fill="#041810" fill-opacity="0.55"/>
+      <path d="M 115.58,302.84 L 150.98,302.84 Q 154.52,302.84 154.52,306.38 L 154.52,308.74 Q 154.52,312.28 150.98,312.28 L 115.58,312.28 Q 112.04,312.28 112.04,308.74 L 112.04,306.38 Q 112.04,302.84 115.58,302.84 Z" fill="url(#sb_plinthTop)"/>
+      <path d="M 361.02,302.84 L 396.42,302.84 Q 399.96,302.84 399.96,306.38 L 399.96,308.74 Q 399.96,312.28 396.42,312.28 L 361.02,312.28 Q 357.48,312.28 357.48,308.74 L 357.48,306.38 Q 357.48,302.84 361.02,302.84 Z" fill="url(#sb_plinthTop)"/>
+
+      <path d="M 253.99,140.00 L 258.01,140.00 L 258.01,202.54 L 253.99,202.54 Z" fill="#FFEBA8"/>
+      <path d="M 251.04,199.00 A 4.96,4.96 0 1 0 260.96,199.00 A 4.96,4.96 0 1 0 251.04,199.00 Z" fill="#FFFCE6"/>
+      <path d="M 189.92,255.64 A 66.08,66.08 0 1 0 322.08,255.64 A 66.08,66.08 0 1 0 189.92,255.64 Z" fill="url(#sb_noor)" fill-opacity="0.86"/>
+      <path d="M 241.84,201.36 L 270.16,201.36 L 277.24,215.52 L 296.12,243.84 L 278.42,289.86 L 261.90,304.02 L 256.00,315.82 L 250.10,304.02 L 233.58,289.86 L 215.88,243.84 L 234.76,215.52 Z" fill="url(#sb_goldRich)"/>
+      <path d="M 241.84,201.36 L 256.00,201.36 L 256.00,315.82 L 250.10,304.02 L 233.58,289.86 L 215.88,243.84 L 234.76,215.52 Z" fill="url(#sb_goldLit)"/>
+      <path d="M 256.00,217.88 L 279.60,245.02 L 266.62,282.78 L 256.00,298.12 L 245.38,282.78 L 232.40,245.02 Z" fill="#07241A"/>
+      <path d="M256.00,226.14L258.48,247.28L267.26,242.02L262.00,250.80L283.14,253.28L262.00,255.76L267.26,264.54L258.48,259.28L256.00,280.42L253.52,259.28L244.74,264.54L250.00,255.76L228.86,253.28L250.00,250.80L244.74,242.02L253.52,247.28Z" fill="#FFFDF4"/>
+      <path d="M 251.28,253.28 A 4.72,4.72 0 1 0 260.72,253.28 A 4.72,4.72 0 1 0 251.28,253.28 Z" fill="#F6CE68"/>
+
+      <path d="M 100.24,439.72 L 411.76,439.72 L 423.56,455.06 L 88.44,455.06 Z" fill="url(#sb_plinthTop)"/>
+      <path d="M 88.44,455.06 L 423.56,455.06 L 414.12,470.40 L 97.88,470.40 Z" fill="url(#sb_plinthFace)"/>
+      <line x1="101.42" y1="440.90" x2="410.58" y2="440.90" stroke="#FFFCE8" stroke-opacity="0.75" stroke-width="1.65"/>
+
+      <path d="M 243.02,86.90 A 12.98,4.72 0 1 0 268.98,86.90 A 12.98,4.72 0 1 0 243.02,86.90 Z" fill="#E8C25D"/>
+      <path d="M 256.00,50.32 C 264.26,64.48 265.44,76.28 256.00,84.54 C 246.56,76.28 247.74,64.48 256.00,50.32 Z" fill="url(#sb_goldLit)"/>
+      <path d="M 252.22,45.60 A 3.78,3.78 0 1 0 259.78,45.60 A 3.78,3.78 0 1 0 252.22,45.60 Z" fill="#FFF9DE"/>
+
+      
+      <rect x="3" y="3" width="506" height="506" rx="118" fill="none" stroke="#E5BF60" stroke-opacity="0.30" stroke-width="5"/>
+    </g>
+  </svg></div>
 <div class="brand-copy"><div class="brand-title"><!--i18n:ui.b0dbc039c4c2aa46-->مِحْراب</div><div class="brand-subtitle"><!--i18n:ui.db2e0c99a0c3cb82-->مواقيت الصلاة والأوراد </div></div>
 <div class="brand-layout-slot" id="sidebar-layout-slot"></div></div>
 <nav aria-label="تبويبات التطبيق" class="nav-menu">
@@ -32,7 +145,7 @@
 <path class="icon-detail" d="M8 22V12c0-3 2-4 4-6 2 2 4 3 4 6v10M10 17h4"></path></svg><span><!--i18n:nav.prayers-->مواقيت الصلاة</span></button>
 <button class="nav-btn" data-tab="tab-hadith"><svg aria-hidden="true" class="ui-icon nav-icon" data-icon="quill-scroll" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
 <path d="M17 12v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2a3 3 0 0 0 3 3M6 17V6a3 3 0 0 1 3-3h3M6 7H2V6a3 3 0 0 1 6 0"></path>
-<path class="icon-detail" d="m12 10 1-4 6-5 3 3-6 5-4 1Zm0 0-2 3m4-7 3 3"></path></svg><span><!--i18n:hadith.todayAndPrayers-->حديث اليوم والصلوات</span></button>
+<path class="icon-detail" d="m12 10 1-4 6-5 3 3-6 5-4 1Zm0 0-2 3m4-7 3 3"></path></svg><span><!--i18n:hadith.todayAndPrayers-->الأحاديث</span></button>
 <button class="nav-btn" data-tab="tab-adhkar" type="button"><svg class="ui-icon nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 19v2m-1 1h2"/><circle cx="12" cy="4" r="1.65"/><circle cx="7" cy="6" r="1.65"/><circle cx="6" cy="11" r="1.65"/><circle cx="8" cy="15" r="1.65"/><circle cx="12" cy="17" r="1.65"/><circle cx="16" cy="15" r="1.65"/><circle cx="18" cy="11" r="1.65"/><circle cx="17" cy="6" r="1.65"/></svg><span><!--i18n:nav.adhkar-->الأذكار</span></button>
 <button class="nav-btn" data-tab="tab-youtube"><svg
                 aria-hidden="true"
@@ -136,8 +249,8 @@
 <button aria-expanded="false" aria-haspopup="dialog" class="btn btn-secondary region-settings-button" id="btn-region-settings" type="button"><svg aria-hidden="true" class="ui-icon" data-icon="settings" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="vertical-align: middle" viewbox="0 0 24 24" width="18">
 <circle cx="12" cy="12" r="3"></circle>
 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><!--i18n:settings.region-->إعدادات المنطقة</button></div>
-<!-- Daily prayer grid. -->
-<div class="prayers-grid" id="prayers-grid-container"></div>
+<!-- Daily prayer grid container with precise location sync trigger. -->
+<section class="card-panel prayers-section-card"><header class="prayers-section-header"><h3 class="card-title"><!--i18n:prayer.timesTitle-->مواقيت الصلاة</h3><button type="button" id="btn-prayers-location-sync" class="prayers-location-btn is-unsynced" title="تحديث الموقع الدقيق" aria-label="تحديث الموقع الدقيق"><svg class="loc-pin-ok" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><svg class="loc-pin-off" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 11.4-4.2M18.2 12.1C17.2 16.5 12 21 12 21"/><circle cx="12" cy="10" r="2.3"/><path d="M3 3l18 18"/></svg><span class="prayers-location-label">تحديث الموقع</span></button></header><div class="prayers-grid" id="prayers-grid-container"></div></section>
 <!-- Official timetable verification and fasting information. -->
 <div class="card-panel">
 <div class="card-header">
@@ -177,7 +290,7 @@
 <path d="M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"></path></svg><span class="hadith-wide-label"><!--i18n:ui.3c69348c24ceb02e-->متبقٍ قبل إعادة الدورة: </span><span class="hadith-compact-label"><!--i18n:ui.b2127e3a35bef73a-->المتبقي</span><strong id="stat-hadith-remaining">0</strong></span></div>
 <div class="card-header">
 <div>
-<h2 class="card-title"><!--i18n:hadith.todayAndPrayers-->حديث اليوم والصلوات</h2>
+<h2 class="card-title"><!--i18n:hadith.todayAndPrayers-->الأحاديث</h2>
 <p style="font-size: var(--font-size-xs); color: var(--text-muted)"><!--i18n:ui.c02ab2dda1cec453-->اختر حديثاً من مكتبتك، واقرأ معانيه وفوائده عند توفر الشرح.</p>
 </div>
 
@@ -238,7 +351,7 @@
 <button class="btn btn-primary" id="btn-add-channel"><!--i18n:action.add-->إضافة
                   <svg aria-hidden="true" class="ui-icon" data-icon="plus" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
 <path d="M12 5v14M5 12h14"></path></svg></button>
-</div> </div><p><button class="btn btn-secondary" type="button" id="btn-channel-directory"><!--i18n:lessons.suggestedChannels-->قنوات مقترحة</button></p><div hidden="" id="youtube-manager-body">
+</div> </div><p><button class="btn btn-secondary" type="button" id="btn-channel-directory"><!--i18n:lessons.manageChannels-->إدارة القنوات</button></p><div hidden="" id="youtube-manager-body">
 <p hidden="" id="yt-feed-status" role="status" style="color: var(--text-muted); white-space: pre-wrap"></p>
 <!-- Subscribed channel strip. -->
 <div>
@@ -275,7 +388,7 @@
                 إعدادات الورد</button></header>
 <div aria-label="نوع الورد" class="quran-segments" role="tablist"><button aria-controls="quran-panel-reading" aria-selected="true" data-quran-mode="reading" id="quran-tab-reading" role="tab"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
 <path d="M12 5C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"></path></svg><!--i18n:wird.reading-->ورد القراءة والتلاوة</button><button aria-controls="quran-panel-hifz" aria-selected="false" data-quran-mode="hifz" id="quran-tab-hifz" role="tab" tabindex="-1"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
-<path d="M12 5C9 0 3 3 4 7c-4 2-3 8 0 9-1 5 5 7 8 3 3 4 9 2 8-3 4-2 4-7 0-9 1-4-5-7-8-2Zm0 0v14M6 9l3 2M18 9l-3 2"></path></svg><!--i18n:wird.memorization-->ورد الحفظ والمراجعة</button></div>
+<path d="M6 3h12a1.5 1.5 0 0 1 1.5 1.5V21l-7.5-4.5L4.5 21V4.5A1.5 1.5 0 0 1 6 3Z"></path><path d="M12 7.5l.85 2 2.15.2-1.65 1.4.5 2.1L12 12.1l-1.85 1.1.5-2.1L9 9.7l2.15-.2Z"></path></svg><!--i18n:wird.memorization-->ورد الحفظ والمراجعة</button></div>
 <div aria-labelledby="quran-tab-reading" class="quran-mode-panel" id="quran-panel-reading" role="tabpanel">
 <div class="card-header">
 <h3 class="card-title"><!--i18n:wird.reading-->ورد القراءة والتلاوة </h3>
@@ -342,8 +455,11 @@
 </div></article></section>
 <!-- Application settings and prayer preparation screen. -->
 <section class="tab-section" id="tab-settings"><div aria-label="أقسام الإعدادات" class="quran-segments settings-segments" role="tablist"><button aria-controls="data-settings-section-panel-language" aria-selected="true" data-settings-section="language" id="data-settings-section-language" role="tab" tabindex="0" type="button">اللغة</button><button aria-controls="data-settings-section-panel-notifications" aria-selected="false" data-settings-section="notifications" id="data-settings-section-notifications" role="tab" tabindex="-1" type="button"><!--i18n:settings.notifications-->الإشعارات</button><button aria-controls="data-settings-section-panel-appearance" aria-selected="false" data-settings-section="appearance" id="data-settings-section-appearance" role="tab" tabindex="-1" type="button"><!--i18n:settings.appearance-->المظهر</button><button aria-controls="data-settings-section-panel-resources" aria-selected="false" data-settings-section="resources" id="data-settings-section-resources" role="tab" tabindex="-1" type="button"><!--i18n:settings.storageAndUsage-->التخزين والاستهلاك</button><button aria-controls="data-settings-section-panel-performance" aria-selected="false" data-settings-section="performance" id="data-settings-section-performance" role="tab" tabindex="-1" type="button"><!--i18n:settings.performance-->الأداء</button><button aria-controls="data-settings-section-panel-report" aria-selected="false" data-settings-section="report" id="data-settings-section-report" role="tab" tabindex="-1" type="button"><!--i18n:feedback.heading-->الإبلاغ عن خطأ أو إرسال ملاحظات</button><button id="data-settings-section-sync" data-settings-section="sync" aria-controls="data-settings-section-panel-sync" aria-selected="false" role="tab" tabindex="-1" type="button"><!--i18n:sync.link-->ربط الأجهزة</button><button id="data-settings-section-other" data-settings-section="other" aria-controls="data-settings-section-panel-other" aria-selected="false" role="tab" tabindex="-1" type="button"><!--i18n:ui.17a9f38e22b66720-->أخرى</button></div><div aria-labelledby="data-settings-section-language" class="settings-section-panel" id="data-settings-section-panel-language" role="tabpanel"><article class="card-panel"><div class="form-group">
-      <label class="form-label" for="mihrab-interface-language">لغة الواجهة</label>
-      <select class="select-field" id="mihrab-interface-language">
+      <label class="form-label" id="mihrab-language-label" for="mihrab-language-trigger">لغة الواجهة</label>
+      <button type="button" class="language-trigger" id="mihrab-language-trigger" aria-haspopup="dialog" aria-controls="mihrab-language-dialog" aria-labelledby="mihrab-language-label mihrab-language-selection">
+        <span class="language-selection" id="mihrab-language-selection"></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <select hidden data-native-select id="mihrab-interface-language">
         <option value="ar" lang="ar" dir="auto" data-no-ui-translation>العربية</option>
         <option value="en" lang="en" dir="auto" data-no-ui-translation>English</option>
         <option value="id" lang="id" dir="auto" data-no-ui-translation>Bahasa Indonesia</option>
@@ -454,11 +570,11 @@
 </div></div>
 </div>
 </div></div>
-<div aria-labelledby="data-settings-section-resources" class="settings-section-panel" hidden="" id="data-settings-section-panel-resources" role="tabpanel"><article class="card-panel" id="resource-general-settings"><header class="card-header"><h3 class="card-title"><!--i18n:settings.storageAndUsage-->التخزين والاستهلاك</h3><button class="btn btn-secondary" id="btn-refresh-resources" type="button"><!--i18n:ui.e59dd465bf793f9c-->تحديث القياسات</button></header><div aria-label="التخزين والاستهلاك" class="quran-segments settings-segments" role="tablist"><button aria-controls="data-resource-section-panel-storage" aria-selected="true" data-resource-section="storage" id="data-resource-section-storage" role="tab" tabindex="0" type="button"><!--i18n:settings.storage-->التخزين</button><button aria-controls="data-resource-section-panel-usage" aria-selected="false" data-resource-section="usage" id="data-resource-section-usage" role="tab" tabindex="-1" type="button"><!--i18n:ui.39a9c7f925d72d45-->الاستهلاك</button></div><div class="resource-sections"><section aria-labelledby="data-resource-section-storage" id="data-resource-section-panel-storage" role="tabpanel"><h4><!--i18n:ui.1a863235ab930c36-->القرص والذاكرة</h4><div class="storage-overview"><p class="storage-total"><strong id="disk-total">—</strong><span><!--i18n:ui.4e138023fc5121b6-->إجمالي مساحة التطبيق على القرص</span></p><p class="settings-status" id="disk-measurement-note"></p><div aria-label="توزيع المساحة المستخدمة" class="storage-composition" id="storage-composition" role="group"></div><div class="storage-legend" id="storage-legend"></div><div class="resource-tooltip" hidden="" id="storage-tooltip" role="status"></div></div><p class="resource-memory-line"><!--i18n:ui.1ea9ecdc306f0936-->الذاكرة المستخدمة الآن: <span id="memory-used">—</span></p><button class="btn btn-secondary" id="btn-clear-resource-cache" type="button"><!--i18n:settings.clearNetworkCache-->مسح كاش الشبكة</button><details><summary><!--i18n:ui.a7df27d6362c684d-->حذف بيانات أخرى</summary><label for="resource-data-kind"><!--i18n:ui.2bdba8a13601bed3-->نوع البيانات</label><select class="select-field" id="resource-data-kind"><option value="youtube">مقاطع يوتيوب المحفوظة</option><option value="hadith">الأحاديث المجلوبة وسجل العرض</option><option value="cities">مواقيت المدن السابقة</option><option value="history">سجل استهلاك الإنترنت</option></select><button class="btn btn-secondary" id="btn-delete-resource-data" type="button"><!--i18n:settings.deleteSelectedData-->حذف البيانات المحددة</button></details><p class="settings-status" id="resource-action-status" role="status"></p></section><section aria-labelledby="data-resource-section-usage" hidden="" id="data-resource-section-panel-usage" role="tabpanel"><h4><!--i18n:settings.networkUsage-->استهلاك الإنترنت</h4><div class="resource-ranges"><button aria-pressed="false" data-usage-range="1" type="button"><!--i18n:ui.2422f71e7f4eadec-->اليوم</button><button aria-pressed="true" data-usage-range="7" type="button"><!--i18n:reminder.week-->أسبوع</button><button aria-pressed="false" data-usage-range="30" type="button"><!--i18n:ui.418e78e480bd4252-->شهر</button></div><p id="usage-total"></p><input checked="" hidden="" id="network-show-chart" role="switch" type="checkbox"/><p class="resource-note" id="usage-coverage-note"></p><div id="usage-categories"></div><p class="resource-note" id="usage-since"></p><button aria-controls="usage-chart" aria-expanded="true" class="btn btn-secondary usage-chart-toggle" id="btn-toggle-usage-chart" type="button"><!--i18n:ui.828d42f383c8d1d3-->إخفاء مبيان الاستهلاك</button><div aria-label="خط استهلاك الإنترنت؛ استخدم السهمين لاستعراض التفاصيل" id="usage-chart" role="group" tabindex="0"></div><div class="resource-tooltip" hidden="" id="usage-tooltip" role="status"></div></section></div><details class="resource-advanced"><summary><!--i18n:ui.12a4ce2a168f2880-->إعدادات متقدمة للتحكم بالإنترنت</summary><p class="network-policy-note"><!--i18n:confirm.network-->تغيير هذه الإعدادات قد يؤثر على الخدمات المتاحة.<button aria-label="شرح سياسة الإنترنت" class="resource-help" data-network-policy="" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="16">
+<div aria-labelledby="data-settings-section-resources" class="settings-section-panel" hidden="" id="data-settings-section-panel-resources" role="tabpanel"><article class="card-panel" id="resource-general-settings"><header class="card-header"><h3 class="card-title"><!--i18n:settings.storageAndUsage-->التخزين والاستهلاك</h3></header><div aria-label="التخزين والاستهلاك" class="quran-segments settings-segments" role="tablist"><button aria-controls="data-resource-section-panel-storage" aria-selected="true" data-resource-section="storage" id="data-resource-section-storage" role="tab" tabindex="0" type="button"><!--i18n:settings.storage-->التخزين</button><button aria-controls="data-resource-section-panel-usage" aria-selected="false" data-resource-section="usage" id="data-resource-section-usage" role="tab" tabindex="-1" type="button"><!--i18n:ui.39a9c7f925d72d45-->الاستهلاك</button></div><div class="resource-sections"><section aria-labelledby="data-resource-section-storage" id="data-resource-section-panel-storage" role="tabpanel"><h4><!--i18n:ui.1a863235ab930c36-->القرص والذاكرة</h4><div class="storage-overview"><p class="storage-total"><strong id="disk-total">—</strong><span><!--i18n:ui.4e138023fc5121b6-->إجمالي مساحة التطبيق على القرص</span></p><p class="settings-status" id="disk-measurement-note"></p><div aria-label="توزيع المساحة المستخدمة" class="storage-composition" id="storage-composition" role="group"></div><div class="storage-legend" id="storage-legend"></div><div class="resource-tooltip" hidden="" id="storage-tooltip" role="status"></div></div><p class="resource-memory-line"><!--i18n:ui.1ea9ecdc306f0936-->الذاكرة المستخدمة الآن: <span id="memory-used">—</span></p><button class="btn btn-secondary" id="btn-clear-resource-cache" type="button"><!--i18n:settings.clearNetworkCache-->مسح كاش الشبكة</button><details><summary><!--i18n:ui.a7df27d6362c684d-->حذف بيانات أخرى</summary><label for="resource-data-kind"><!--i18n:ui.2bdba8a13601bed3-->نوع البيانات</label><select class="select-field" id="resource-data-kind"><option value="youtube">مقاطع يوتيوب المحفوظة</option><option value="hadith">الأحاديث المجلوبة وسجل العرض</option><option value="cities">مواقيت المدن السابقة</option><option value="history">سجل استهلاك الإنترنت</option></select><button class="btn btn-secondary" id="btn-delete-resource-data" type="button"><!--i18n:settings.deleteSelectedData-->حذف البيانات المحددة</button></details><p class="settings-status" id="resource-action-status" role="status"></p></section><section aria-labelledby="data-resource-section-usage" hidden="" id="data-resource-section-panel-usage" role="tabpanel"><h4><!--i18n:settings.networkUsage-->استهلاك الإنترنت</h4><div class="resource-ranges"><button aria-pressed="false" data-usage-range="1" type="button"><!--i18n:ui.2422f71e7f4eadec-->اليوم</button><button aria-pressed="true" data-usage-range="7" type="button"><!--i18n:reminder.week-->أسبوع</button><button aria-pressed="false" data-usage-range="30" type="button"><!--i18n:ui.418e78e480bd4252-->شهر</button></div><p id="usage-total"></p><input checked="" hidden="" id="network-show-chart" role="switch" type="checkbox"/><p class="resource-note" id="usage-coverage-note"></p><div id="usage-categories"></div><p class="resource-note" id="usage-since"></p><button aria-controls="usage-chart" aria-expanded="true" class="btn btn-secondary usage-chart-toggle" id="btn-toggle-usage-chart" type="button"><!--i18n:ui.828d42f383c8d1d3-->إخفاء مبيان الاستهلاك</button><div aria-label="خط استهلاك الإنترنت؛ استخدم السهمين لاستعراض التفاصيل" id="usage-chart" role="group" tabindex="0"></div><div class="resource-tooltip" hidden="" id="usage-tooltip" role="status"></div></section></div><details class="resource-advanced"><summary><!--i18n:ui.12a4ce2a168f2880-->إعدادات متقدمة للتحكم بالإنترنت</summary><p class="network-policy-note"><!--i18n:confirm.network-->تغيير هذه الإعدادات قد يؤثر على الخدمات المتاحة.<button aria-label="شرح سياسة الإنترنت" class="resource-help" data-network-policy="" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="16">
 <circle cx="12" cy="12" r="9"></circle>
 <path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1 .7-1.7 1.1-1.7 2.7M12 17h.01"></path></svg></button></p><label class="settings-switch"><span><!--i18n:settings.allowInternet-->السماح للتطبيق بالإنترنت</span><input checked="" id="network-enabled" role="switch" type="checkbox"/></label><fieldset id="network-category-fields"><div class="network-option-row"><label class="settings-switch"><span><!--i18n:ui.e502ae06ae906ed7-->خلاصات يوتيوب والصور والمشاهدة</span><input checked="" id="network-youtube" role="switch" type="checkbox"/></label><button aria-label="ما المقصود بخلاصات يوتيوب؟" class="resource-help" data-youtube-explanation="" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="16">
 <circle cx="12" cy="12" r="9"></circle>
-<path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1 .7-1.7 1.1-1.7 2.7M12 17h.01"></path></svg></button></div><label class="settings-switch"><span><!--i18n:ui.00bedeb4fd9641c9-->جلب الأحاديث وشروحها</span><input checked="" id="network-hadith" role="switch" type="checkbox"/></label><label class="settings-switch"><span><!--i18n:ui.fb647681d47992cf-->التحقق من مواقيت الصلاة تلقائياً ويدوياً</span><input checked="" id="network-prayer" role="switch" type="checkbox"/></label><label data-requires-gps class="settings-switch"><span><!--i18n:ui.f72ba749b5084ebb-->كشف الموقع عبر الإنترنت</span><input checked="" id="network-location" role="switch" type="checkbox"/></label><label class="settings-switch"><span><!--i18n:settings.otherConnections-->الاتصالات الأخرى</span><input checked="" id="network-other" role="switch" type="checkbox"/></label></fieldset></details></article></div><div aria-labelledby="data-settings-section-performance" class="settings-section-panel" hidden="" id="data-settings-section-panel-performance" role="tabpanel"><article class="card-panel"><header class="card-header"><h3 class="card-title"><!--i18n:ui.ac633ba32224aa62-->أداء التطبيق</h3></header><label class="settings-switch"><span><!--i18n:ui.d8db2e9b76ea286f-->اختيار المستوى تلقائياً حسب الجهاز</span><input checked="" id="performance-auto" role="switch" type="checkbox"/></label><fieldset class="performance-radio-options"><legend class="sr-only"><!--i18n:ui.a698162251d23e8f-->مستوى الأداء</legend><label class="performance-radio-option"><input name="performance-level" type="radio" value="eco"/><span><!--i18n:settings.economy-->اقتصادي</span><small data-performance-recommendation="eco" hidden=""><!--i18n:ui.ffa7bc262d3cd961-->(موصى به)</small></label><label class="performance-radio-option"><input name="performance-level" type="radio" value="balanced"/><span><!--i18n:settings.balanced-->متوازن</span><small data-performance-recommendation="balanced" hidden=""><!--i18n:ui.ffa7bc262d3cd961-->(موصى به)</small></label><label class="performance-radio-option"><input name="performance-level" type="radio" value="full"/><span><!--i18n:ui.c349b59c70a81234-->كامل</span><small data-performance-recommendation="full" hidden=""><!--i18n:ui.ffa7bc262d3cd961-->(موصى به)</small></label></fieldset><div class="performance-hardware-lines"><p id="performance-cpu"></p><p id="performance-memory"></p><p id="performance-cores"></p></div><p class="resource-note"><!--i18n:ui.0436df2441d6d6e9-->تُطبق تغييرات الأداء بعد الضغط على «حفظ جميع الإعدادات».</p><p class="settings-status" id="performance-status" role="status"></p></article></div><div id="data-settings-section-panel-sync" class="settings-section-panel" role="tabpanel" aria-labelledby="data-settings-section-sync" hidden>
+<path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1 .7-1.7 1.1-1.7 2.7M12 17h.01"></path></svg></button></div><label class="settings-switch"><span><!--i18n:ui.00bedeb4fd9641c9-->جلب الأحاديث وشروحها</span><input checked="" id="network-hadith" role="switch" type="checkbox"/></label><label class="settings-switch"><span><!--i18n:ui.fb647681d47992cf-->التحقق من مواقيت الصلاة تلقائياً ويدوياً</span><input checked="" id="network-prayer" role="switch" type="checkbox"/></label><label data-requires-gps class="settings-switch"><span><!--i18n:ui.f72ba749b5084ebb-->كشف الموقع عبر الإنترنت</span><input checked="" id="network-location" role="switch" type="checkbox"/></label><label class="settings-switch"><span><!--i18n:usage.category.assistant-->محادثات المساعد عبر مزوّد خارجي</span><input checked="" id="network-assistant" role="switch" type="checkbox"/></label><label class="settings-switch"><span><!--i18n:settings.otherConnections-->الاتصالات الأخرى</span><input checked="" id="network-other" role="switch" type="checkbox"/></label></fieldset></details></article></div><div aria-labelledby="data-settings-section-performance" class="settings-section-panel" hidden="" id="data-settings-section-panel-performance" role="tabpanel"><article class="card-panel perf-panel"><header class="card-header"><h3 class="card-title"><!--i18n:ui.ac633ba32224aa62-->أداء التطبيق</h3></header><label class="settings-switch perf-auto-card"><span class="perf-auto-label"><svg class="perf-inline-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg><span><!--i18n:ui.d8db2e9b76ea286f-->اختيار المستوى تلقائياً حسب الجهاز</span></span><input checked="" id="performance-auto" role="switch" type="checkbox"/></label><fieldset class="performance-radio-options perf-tier-grid"><legend class="sr-only"><!--i18n:ui.a698162251d23e8f-->مستوى الأداء</legend><label class="performance-radio-option perf-tier-card" data-tier="eco"><input name="performance-level" type="radio" value="eco"/><span class="perf-tier-head"><span class="perf-tier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span class="perf-tier-titles"><span class="perf-tier-name"><!--i18n:settings.economy-->اقتصادي</span><small class="perf-rec-badge" data-performance-recommendation="eco" hidden=""><!--i18n:ui.ffa7bc262d3cd961-->(موصى به)</small></span><span class="perf-tier-fps" data-tier-fps="eco">60 Hz</span></span><span class="perf-tier-brief">أخف استهلاك للبطارية والمعالج</span></label><label class="performance-radio-option perf-tier-card" data-tier="balanced"><input name="performance-level" type="radio" value="balanced"/><span class="perf-tier-head"><span class="perf-tier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-4 3-7 3 7a3 3 0 0 1-6 0Zm14 0-3-7-3 7a3 3 0 0 0 6 0ZM5 7h14"/></svg></span><span class="perf-tier-titles"><span class="perf-tier-name"><!--i18n:settings.balanced-->متوازن</span><small class="perf-rec-badge" data-performance-recommendation="balanced" hidden=""><!--i18n:ui.ffa7bc262d3cd961-->(موصى به)</small></span><span class="perf-tier-fps" data-tier-fps="balanced">60 FPS</span></span><span class="perf-tier-brief">جمال الواجهة مع ثبات السلاسة</span></label><label class="performance-radio-option perf-tier-card" data-tier="full"><input name="performance-level" type="radio" value="full"/><span class="perf-tier-head"><span class="perf-tier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></span><span class="perf-tier-titles"><span class="perf-tier-name"><!--i18n:ui.c349b59c70a81234-->كامل</span><small class="perf-rec-badge" data-performance-recommendation="full" hidden=""><!--i18n:ui.ffa7bc262d3cd961-->(موصى به)</small></span><span class="perf-tier-fps" data-tier-fps="full">120 Hz</span></span><span class="perf-tier-brief">أقصى سلاسة ومؤثرات كاملة</span></label></fieldset><div class="perf-showcase" id="performance-tier-showcase"></div><details class="perf-hardware-accordion"><summary class="perf-hardware-toggle"><span class="perf-hardware-toggle-main"><svg class="perf-inline-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3M1 15h3"/></svg><span>خصائص الجهاز والمواصفات</span></span><span class="perf-hardware-meta"><span class="perf-active-pill" id="performance-active-pill"></span><svg class="perf-chevron" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="performance-hardware-lines"><p id="performance-cpu"></p><p id="performance-memory"></p><p id="performance-cores"></p><p id="performance-fps-line"></p></div></details><p class="resource-note"><!--i18n:ui.0436df2441d6d6e9-->تُطبق تغييرات الأداء بعد الضغط على «حفظ جميع الإعدادات».</p><p class="settings-status" id="performance-status" role="status"></p></article></div><div id="data-settings-section-panel-sync" class="settings-section-panel" role="tabpanel" aria-labelledby="data-settings-section-sync" hidden>
           <article class="card-panel local-sync-panel">
             <header class="card-header"><h3 class="card-title"><!--i18n:ui.b2c38150cafe50fc-->ربط الأجهزة محلياً</h3></header>
             <p><!--i18n:ui.7a33bd6d1a2f0b2b-->اتصل بالشبكة المحلية نفسها على الجهازين. يرسل الهاتف الموقع إلى الحاسوب عند اختيار مشاركته.</p>
@@ -591,9 +707,9 @@
 <button aria-current="page" aria-label="مواقيت الصلاة" class="dock-button active" data-tab="tab-prayers"><svg aria-hidden="true" class="ui-icon nav-icon" data-icon="mihrab" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
 <path d="M4 22V11c0-5 5-6 8-10 3 4 8 5 8 10v11M2 22h20"></path>
 <path class="icon-detail" d="M8 22V12c0-3 2-4 4-6 2 2 4 3 4 6v10M10 17h4"></path></svg><span class="control-tooltip" role="tooltip"><!--i18n:nav.prayers-->مواقيت الصلاة</span></button>
-<button aria-label="حديث اليوم والصلوات" class="dock-button" data-tab="tab-hadith"><svg aria-hidden="true" class="ui-icon nav-icon" data-icon="quill-scroll" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+<button aria-label="الأحاديث" class="dock-button" data-tab="tab-hadith"><svg aria-hidden="true" class="ui-icon nav-icon" data-icon="quill-scroll" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
 <path d="M17 12v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2a3 3 0 0 0 3 3M6 17V6a3 3 0 0 1 3-3h3M6 7H2V6a3 3 0 0 1 6 0"></path>
-<path class="icon-detail" d="m12 10 1-4 6-5 3 3-6 5-4 1Zm0 0-2 3m4-7 3 3"></path></svg><span class="control-tooltip" role="tooltip"><!--i18n:hadith.todayAndPrayers-->حديث اليوم والصلوات</span></button>
+<path class="icon-detail" d="m12 10 1-4 6-5 3 3-6 5-4 1Zm0 0-2 3m4-7 3 3"></path></svg><span class="control-tooltip" role="tooltip"><!--i18n:hadith.todayAndPrayers-->الأحاديث</span></button>
 <button class="dock-button" data-tab="tab-adhkar" type="button" aria-label="الأذكار"><svg class="ui-icon nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 19v2m-1 1h2"/><circle cx="12" cy="4" r="1.65"/><circle cx="7" cy="6" r="1.65"/><circle cx="6" cy="11" r="1.65"/><circle cx="8" cy="15" r="1.65"/><circle cx="12" cy="17" r="1.65"/><circle cx="16" cy="15" r="1.65"/><circle cx="18" cy="11" r="1.65"/><circle cx="17" cy="6" r="1.65"/></svg><span class="control-tooltip" role="tooltip"><!--i18n:nav.adhkar-->الأذكار</span></button>
 <button aria-label="الدروس والقنوات" class="dock-button" data-tab="tab-youtube"><svg
                 aria-hidden="true"
@@ -711,45 +827,74 @@
         الإنترنت من علامة الاستفهام.</p><p><!--i18n:ui.f949ebef2f22e92d-->يظهر هذا التنبيه مرة واحدة في جلسة التطبيق، ثم يمكنك تعديل بقية الخيارات بحرية. تبقى
         التغييرات بحاجة إلى الحفظ.</p><div class="settings-action-row"><button class="btn btn-primary" id="btn-accept-network-change" type="button"><!--i18n:ui.29c56e212d27d6a6-->فهمت، متابعة التعديل</button><button class="btn btn-secondary" id="btn-cancel-network-change" type="button"><!--i18n:action.cancel-->إلغاء</button></div></dialog><dialog class="location-confirm-dialog" id="performance-warning-dialog"><h3><!--i18n:ui.fae81f421e5b3ca8-->رفع مستوى الأداء على هذا الجهاز</h3><p><!--i18n:settings.performanceConfirm-->هذا المستوى أعلى من المقترح لموارد الجهاز. قد يزيد استهلاك الذاكرة وبطء التمرير وزمن
         استجابة الواجهة، خصوصاً مع الصور والتفاصيل الكاملة. هل تريد تطبيقه رغم ذلك؟</p><div class="settings-action-row"><button class="btn btn-primary" id="btn-confirm-performance" type="button"><!--i18n:ui.32aaf317d31fce22-->تطبيق المستوى</button><button class="btn btn-secondary" id="btn-cancel-performance" type="button"><!--i18n:ui.1e35a9b55e82757e-->الإبقاء على المستوى الحالي</button></div></dialog><button aria-describedby="project-info-tooltip" aria-haspopup="dialog" aria-label="عن الوقف والمشروع والدعم" class="floating-control project-info-toggle" id="btn-project-info" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7" r=".8" fill="currentColor" stroke="none"/></svg><span class="control-tooltip" id="project-info-tooltip" role="tooltip"><!--i18n:ui.74e32d2700bc1f46-->عن التطبيق</span></button>
-<dialog aria-labelledby="project-info-title" class="location-confirm-dialog project-info-dialog" id="project-info-dialog"><header class="project-info-header"><h2 id="project-info-title"><!--i18n:nav.about-->عن محراب</h2><button class="btn btn-secondary" id="btn-close-project-info" type="button"><!--i18n:action.close-->إغلاق</button></header><div aria-label="معلومات المشروع" class="quran-segments settings-segments" role="tablist">
+<button type="button" id="btn-floating-language" class="floating-control language-shortcut" aria-haspopup="dialog" aria-controls="mihrab-language-dialog" aria-labelledby="mihrab-language-tooltip">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="control-tooltip" id="mihrab-language-tooltip" role="tooltip"><!--i18n:settings.appLanguage-->لغة الواجهة</span>
+    </button>
+    <button type="button" id="btn-qibla" class="floating-control" aria-haspopup="dialog" aria-labelledby="qibla-title" aria-controls="qibla-dialog">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg>
+    </button>
+    <dialog id="qibla-dialog" aria-labelledby="qibla-title">
+      <header><h2 id="qibla-title"><!--i18n:qibla.title-->اتجاه القبلة</h2><button class="btn btn-secondary" type="button" data-qibla-close aria-label="إغلاق">×</button></header>
+      <div class="qibla-compass" data-qibla-compass aria-hidden="true"></div>
+      <div class="qibla-readout"><strong data-qibla-bearing></strong><p data-qibla-source></p><p data-qibla-status role="status"></p><small data-qibla-accuracy></small></div>
+      <div class="qibla-calibrate" data-qibla-calibrate hidden>
+        <svg viewBox="0 0 96 52" aria-hidden="true"><path d="M48 25 C22 -7 0 14 10 31 C20 50 35 40 48 25 C74 -7 96 14 86 31 C76 50 61 40 48 25" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><g class="phone"><rect x="-6" y="-9" width="12" height="18" rx="2" fill="var(--bg-secondary)" stroke="currentColor" stroke-width="2"/></g></svg>
+        <small><!--i18n:qibla.calibration-->حرّك الهاتف ببطء على شكل الرقم 8، بعيدًا عن المعادن والمغناطيس.</small>
+      </div>
+      <div class="qibla-actions"><button class="btn btn-primary" type="button" data-qibla-locate><!--i18n:qibla.locate-->استخدم موقع الجهاز</button><button class="btn btn-secondary" type="button" data-qibla-saved><!--i18n:qibla.saved-->استخدم الموقع المحفوظ</button></div>
+    </dialog>
+    <script src="./qibla.js"></script>
+    <dialog id="mihrab-language-dialog" class="language-dialog" aria-labelledby="mihrab-language-title">
+      <div class="language-pane">
+        <header><h2 id="mihrab-language-title"><!--i18n:settings.language-->اللغة</h2><button class="language-dialog-close" type="button" aria-label="إغلاق">×</button></header>
+        <div class="language-choices"></div>
+      </div>
+    </dialog>
+    <dialog aria-labelledby="project-info-title" class="location-confirm-dialog project-info-dialog" id="project-info-dialog"><header class="project-info-header"><h2 id="project-info-title"><!--i18n:nav.about-->عن محراب</h2><button class="btn btn-secondary" id="btn-close-project-info" type="button"><!--i18n:action.close-->إغلاق</button></header><div aria-label="معلومات المشروع" class="quran-segments settings-segments" role="tablist">
 <button aria-controls="data-about-section-panel-developer" aria-selected="true" data-about-section="developer" id="data-about-section-developer" role="tab" type="button"><!--i18n:ui.69ce68c5ed92253c-->غاية المشروع</button>
 <button aria-controls="data-about-section-panel-project" aria-selected="false" data-about-section="project" id="data-about-section-project" role="tab" tabindex="-1" type="button"><!--i18n:ui.e183520e89fec809-->المشروع والخصوصية</button>
 <button aria-controls="data-about-section-panel-usage" aria-selected="false" data-about-section="usage" id="data-about-section-usage" role="tab" tabindex="-1" type="button"><!--i18n:ui.905db3269be84eb4-->الاستخدام</button>
 <button aria-controls="data-about-section-panel-rights" aria-selected="false" data-about-section="rights" id="data-about-section-rights" role="tab" tabindex="-1" type="button"><!--i18n:about.credits-->الحقوق والمصادر</button>
 <button aria-controls="data-about-section-panel-support" aria-selected="false" data-about-section="support" id="data-about-section-support" role="tab" tabindex="-1" type="button"><!--i18n:nav.support-->ادعمنا</button></div>
-<section aria-labelledby="data-about-section-developer" id="data-about-section-panel-developer" role="tabpanel"><h3><!--i18n:ui.852433971bbf03a3-->غاية المشروع وهدفه</h3><p><!--i18n:ui.ce5a582d9219fd69-->محراب وقف عن جدّي رحمه الله، أُهدي ثواب هذا العمل إليه رجاء أن ينفعه الله به. كانت وفاته باعثاً لتخصيص المشروع لهذا الغرض، وأسأل الله أن يغفر له ويرحمه ويتقبّل هذا العمل.</p><p><!--i18n:about.purpose-->غاية محراب تقليل التشتيت والمساعدة على المحافظة على الفروض والسنن اليومية، وبناء نظام يومي نافع يجمع الصلاة والقرآن والذكر والعلم.</p><p><!--i18n:ui.c49c683bff7beaa8-->التطبيق مجرد أداة؛ والمنفعة تتحقق بإحسان استخدام الأدوات المتاحة، والحرص على العمل بما ينفع.</p><p><a class="btn btn-secondary" data-project-repository href="https://github.com/Mohamed2006-Dev/mihrab-phone" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.55 9.55 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><!--i18n:about.repository--> مستودع المشروع</a></p><p><a class="btn btn-secondary" data-privacy-policy href="https://gist.github.com/Mohamed2006-Dev/9dc89742a655307ccf4e40785fd2c3d5" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><!--i18n:ui.23a13bc51d58f3f0--> سياسة الخصوصية</a></p><button class="btn btn-primary" id="btn-about-support" type="button"><!--i18n:ui.642aded10abd8532-->دعم تطوير المشروع</button><p id="project-contact-status" class="settings-status" role="status"></p></section>
+<section aria-labelledby="data-about-section-developer" id="data-about-section-panel-developer" role="tabpanel"><h3><!--i18n:ui.852433971bbf03a3-->غاية المشروع وهدفه</h3><p><!--i18n:ui.ce5a582d9219fd69-->محراب وقفٌ خالصٌ للمسلمين في شتى بقاع الأرض، طُوّر ابتغاءَ وجه الله تعالى ورجاءَ النفع العام؛ ليكون معيناً صادقاً لكل مسلم على إقامة صلاته وحفظ وقته وتعاهد كتاب ربه وذكره في يومه وليلته، سائلين الله أن يبارك فيه ويتقبّله بقبول حسن.</p><p><!--i18n:about.purpose-->غاية محراب تقليل التشتيت والمساعدة على المحافظة على الفروض والسنن اليومية، وبناء نظام يومي نافع يجمع الصلاة والقرآن والذكر والعلم.</p><p class="about-tool-note"><!--i18n:ui.c49c683bff7beaa8-->تذكّر دائماً أن محراب مجرد أداة؛ فالأثر الحقيقي والانتفاع بها يتوقفان على حسن استخدامك للتطبيق وتسخير أدواته فيما ينفعك ويقرّبك إلى الله.</p><p><a class="btn btn-secondary" data-project-repository href="https://github.com/Mohamed2006-Dev/mihrab-phone" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.55 9.55 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><!--i18n:about.repository--> مستودع المشروع</a></p><p><a class="btn btn-secondary" data-privacy-policy href="https://gist.github.com/Mohamed2006-Dev/9dc89742a655307ccf4e40785fd2c3d5" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><!--i18n:ui.23a13bc51d58f3f0--> سياسة الخصوصية</a></p><button class="btn btn-primary" id="btn-about-support" type="button"><!--i18n:ui.642aded10abd8532-->دعم تطوير المشروع</button><p id="project-contact-status" class="settings-status" role="status"></p></section>
 <section aria-labelledby="data-about-section-project" hidden="" id="data-about-section-panel-project" role="tabpanel">
         <p class="resource-note"><!--i18n:about.features-->يضم محراب مواقيت الصلاة، والأحاديث وشروحها، وأوراد القرآن والأذكار، والدروس. يمكنك إنشاء تذكيراتك من قسم الإشعارات.
         </p><h4><!--i18n:ui.d1f8cda0196b3e4a-->ربط الهاتف والحاسوب</h4>
         <p class="resource-note"><!--i18n:ui.114965a4f876975c-->من الإعدادات ← ربط الأجهزة، يمكنك مشاركة القنوات والتذكيرات المخصّصة وإعدادات الأوراد وتقدّمها عبر الشبكة المحلية. ويمكن للهاتف مشاركة موقعه مع الحاسوب في الاتجاه المسموح. تبقى قياسات التخزين واستهلاك الإنترنت مستقلة لكل جهاز</p>
         <button class="btn btn-secondary" type="button" id="btn-update-highlights"><!--i18n:update.whatsNew-->ما الجديد في محراب؟</button>
-        <h3><!--i18n:ui.e4f6768456378a68-->محراب على هاتفك</h3><p><!--i18n:ui.a176b1ff4655a425-->محراب لتنظيم الصلاة وقراءة أوراد القرآن بحفص وورش ومتابعة الأذكار والأحاديث والدروس، مع التنقل باللمس وقوالب عصرية وتقليدية.</p><h4><!--i18n:ui.1e56036410423d0e-->الموقع والمواقيت</h4><p><!--i18n:ui.008d4729286dfbc4-->يستخدم التطبيق موقع الجهاز بعد السماح له، ويطابق المدينة محلياً. يمكنه تحديث الموقع عند استخدام التطبيق، كل نصف ساعة وعند العودة إليه بعد انقضاء المدة. يمكن إيقاف ذلك أو اختيار المدينة والإحداثيات وطريقة الحساب يدوياً دون منح التطبيق إذن الموقع. المطابقة مع مزوّد المواقيت الرسمي تتطلب اتصالاً وتظهر نتيجتها بوضوح.</p><h4><!--i18n:about.privacy-->الخصوصية والتخزين</h4><p><!--i18n:about.mobilePrivacy-->تُحفظ الإعدادات وتقدم الأوراد والمواد المخزنة على هاتفك. تحديد الموقع لا يعتمد على عنوان IP. تحميل مواد جديدة أو فتح فيديو أو رابط خارجي يتصل بمزوّد تلك الخدمة وتطبق سياساته الخاصة.</p><h4><!--i18n:ui.e35540b19ec9a7b4-->العمل دون إنترنت</h4><p><!--i18n:about.offline-->يمكن حساب المواقيت وقراءة الأوراد والأحاديث والمواد المخزنة دون اتصال. تتطلب المواد الجديدة والتحقق الرسمي والمشاهدة الخارجية اتصالاً. يخضع وصول التنبيهات لصلاحيات Android وإعدادات البطارية.</p><h4><!--i18n:ui.78ca0930470e5473-->التحكم</h4><p><!--i18n:ui.af59d5ec14a32c9e-->يمكن تخصيص إشعارات الصلوات والأوراد والدروس، وضبط الشبكة والأداء والمظهر. كبّر نص الآيات والحديث بإصبعين داخل مساحة القراءة دون تغيير حجم البطاقة.</p></section>
+        <h3><!--i18n:ui.e4f6768456378a68-->محراب على هاتفك</h3><p><!--i18n:ui.a176b1ff4655a425-->محراب لتنظيم الصلاة وقراءة أوراد القرآن بحفص وورش ومتابعة الأذكار والأحاديث والدروس، مع التنقل باللمس وقوالب عصرية وتقليدية.</p><h4><!--i18n:ui.1e56036410423d0e-->الموقع والمواقيت</h4><p><!--i18n:ui.008d4729286dfbc4-->يستخدم التطبيق موقع الجهاز بعد السماح له، ويطابق المدينة محلياً. يمكنه تحديث الموقع عند استخدام التطبيق، كل نصف ساعة وعند العودة إليه بعد انقضاء المدة. يمكن إيقاف ذلك أو اختيار المدينة والإحداثيات وطريقة الحساب يدوياً دون منح التطبيق إذن الموقع.</p><h4><!--i18n:about.privacy-->الخصوصية والتخزين</h4><p><!--i18n:about.mobilePrivacy-->تُحفظ الإعدادات وتقدم الأوراد والمواد المخزنة على هاتفك. تحديد الموقع لا يعتمد على عنوان IP. تحميل مواد جديدة أو فتح فيديو أو رابط خارجي يتصل بمزوّد تلك الخدمة وتطبق سياساته الخاصة.</p><h4><!--i18n:ui.e35540b19ec9a7b4-->العمل دون إنترنت</h4><p><!--i18n:about.offline-->يمكن حساب المواقيت محلياً وقراءة الأوراد والأحاديث والأذكار والمواد المخزنة دون اتصال. تتطلب المواد الجديدة والمشاهدة الخارجية فقط اتصالاً بالإنترنت. يخضع وصول التنبيهات لصلاحيات Android وإعدادات البطارية.</p><h4><!--i18n:ui.946706eb27d9c92f-->الدقة والتحكم</h4><p><!--i18n:about.prayerTimes-->خضع محرك المواقيت المحلي لدراسة علمية ومراجعة دقيقة لمواقيت البلدان للوصول إلى أعلى دقة ممكنة بهامش فرق لا يتجاوز دقيقة واحدة في أغلب البلدان العربية؛ ومع ذلك قد تختلف الحسابات الفلكية أحياناً عن التوقيت المحلي الرسمي بحسب المدينة أو الجهة المعتمدة، لذا يُنصح بمراجعة إعدادات منطقتك وتعديل الدقائق عند الحاجة. إعدادات الشبكة والأداء والوصول متاحة للتحكم بالاستهلاك والوضوح.</p><h4><!--i18n:ui.78ca0930470e5473-->التحكم</h4><p><!--i18n:ui.af59d5ec14a32c9e-->يمكن تخصيص إشعارات الصلوات والأوراد والدروس، وضبط الشبكة والأداء والمظهر. كبّر نص الآيات والحديث بإصبعين داخل مساحة القراءة دون تغيير حجم البطاقة.</p></section>
 <section aria-labelledby="data-about-section-usage" hidden="" id="data-about-section-panel-usage" role="tabpanel"><h3><!--i18n:ui.5a7994e538df1223-->إتاحة المصدر والاستخدام غير التجاري</h3><p><!--i18n:about.noncommercial-->المصدر متاح بالكامل للدراسة والاستخدام والتعديل وإعادة النشر للاستخدام غير التجاري، مع
           احترام الضوابط الشرعية وعدم تحويل المشروع أو نسخة مشتقة منه إلى مصدر للكسب والربح.</p><p><!--i18n:ui.a2ed326423ae12f9-->يُمنع بيع التطبيق أو النسخ المشتقة، أو فرض اشتراك أو مقابل للوصول إليه، أو توظيفه
           للإعلانات أو تحقيق ربح من توزيعه. يجوز تغيير سياسة النسخة المشتقة بما يناسبها، بشرط
-          استمرار منع الاستغلال التجاري واحترام الضوابط الشرعية.</p><p><!--i18n:ui.85f24ace9c10ce4e-->لا تُلزم بنسبة الكود الأصلي إلى المطور أو إضافة اسمه؛ يمكن فعل ذلك إن رغبت. لا يغيّر هذا
-          حقوق أصحاب المكتبات والمحتوى الخارجي وشروطهم.</p><p><!--i18n:ui.55a8bbeba5093157-->إضافة وسائل الدعم الوارد من جهة مشروع محراب سيُنفق بإذن الله في تطوير هذا المشروع بالخصوص، ولن يخرج عن إطاره. الدعم اختياري تماماً، ولا يغيّر إتاحة ميزات التطبيق.</p><p><!--i18n:ui.0e5b8755fa0a6d1c-->قبول الدعم الطوعي وحده لا يخالف منع الاستغلال التجاري. يشترط أن يبقى اختيارياً تماماً،
+          استمرار منع الاستغلال التجاري واحترام الضوابط الشرعية.</p><p><!--i18n:ui.85f24ace9c10ce4e-->يجب نسبة الكود الأصلي إلى مطوّره الأصلي وذكر اسم مشروع «محراب» بوضوح في أي نسخة مشتقة أو معدّلة منعاً للتلاعب أو الانتحال، ولا يغيّر هذا حقوق أصحاب المكتبات والمحتوى الخارجي وشروطهم.</p><p><!--i18n:ui.55a8bbeba5093157-->إضافة وسائل الدعم الوارد من جهة مشروع محراب سيُنفق بإذن الله في تطوير هذا المشروع بالخصوص، ولن يخرج عن إطاره. الدعم اختياري تماماً، ولا يغيّر إتاحة ميزات التطبيق.</p><p><!--i18n:ui.0e5b8755fa0a6d1c-->قبول الدعم الطوعي وحده لا يخالف منع الاستغلال التجاري. يشترط أن يبقى اختيارياً تماماً،
           دون محتوى أو ميزات أو امتيازات مدفوعة، وألا يتحول إلى ثمن أو اشتراك مقنّع. يبقى التطبيق
           متاحاً دون دفع، ويسري هذا الإذن على النسخ المعدلة بالشروط نفسها.</p><p><!--i18n:ui.3b59b7abf0de24dc-->هذه شروط إتاحة غير تجارية مخصصة؛ لا تُقدَّم بوصفها رخصة مصدر مفتوح معتمدة تسمح بالاستعمال
           التجاري.</p></section>
 <section aria-labelledby="data-about-section-rights" hidden="" id="data-about-section-panel-rights" role="tabpanel"><h3><!--i18n:about.credits-->الحقوق والمصادر</h3>
+<p><!--i18n:about.terms-->تسري شروط المشروع على الكود الأصلي الذي يملكه مطوروه. تبقى حقوق المكتبات والخطوط والمصادر الخارجية لأصحابها، وتظل رخصها وإشعاراتها واجبة الاحترام.</p>
+<h4><!--i18n:about.coreSources-->المصادر الشرعية والبيانات</h4>
+<ul>
+  <li><span><!--i18n:about.source.quranText-->النص القرآني وخطوطه (حفص وورش) · مجمع الملك فهد لطباعة المصحف الشريف</span><a href="https://qurancomplex.gov.sa/quran-dev/" data-about-source-link>qurancomplex.gov.sa</a></li>
+  <li><span><!--i18n:about.source.hafsPartitions-->تقسيم المصحف لرواية حفص (الأجزاء والأحزاب والأرباع)</span><a href="https://tanzil.net/docs/Quran_Metadata" data-about-source-link>Tanzil · CC BY</a></li>
+  <li><span><!--i18n:about.source.warshPartitions-->التجزئة المغربية لرواية ورش (الأثمان) · نور الدين الأحمدي</span><a href="https://github.com/smartmaker-devs/nuralhifz-data" data-about-source-link>Nur al-Hifz · CC BY 4.0</a></li>
+  <li><span><!--i18n:about.source.tajweed-->بيانات أحكام التجويد وتلوينها (رواية حفص)</span><a href="https://github.com/quran-ws/quran-tajweed/tree/v0.4.3" data-about-source-link>Quran.ws · v0.4.3 · CC BY 4.0</a></li>
+  <li><span><!--i18n:about.source.adhkar-->الأذكار والأدعية المأثورة · كتاب حصن المسلم (الشيخ سعيد القحطاني رحمه الله)</span><span class="source-badge"><!--i18n:about.badge.hisnMuslim-->حصن المسلم</span></li>
+  <li><span><!--i18n:about.source.hadith-->الأحاديث النبوية وشروحها · موسوعة الأحاديث النبوية</span><a href="https://hadeethenc.com" data-about-source-link>HadeethEnc.com</a></li>
+  <li><span><!--i18n:about.source.geonames-->بيانات المدن والمواقع الجغرافية</span><a href="https://www.geonames.org" data-about-source-link>GeoNames · CC BY 4.0</a></li>
+  <li><span><!--i18n:about.source.youtube-->خلاصات الدروس المرئية وروابطها (تخص أصحابها دون تملك أو إعادة رفع)</span><span class="source-badge">YouTube</span></li>
+  <li><span><!--i18n:about.source.libraries-->الخطوط العربية للواجهة</span><span class="source-badge">Amiri · IBM Plex</span></li>
+</ul>
 <h4><!--i18n:about.quranTranslations-->ترجمات معاني القرآن</h4>
 <ul>
-  <li><!--i18n:about.quranTranslationEnglish-->الإنجليزية · مركز رواد الترجمة · <a href="https://quranenc.com/en/browse/english_rwwad" data-quran-translation-source>QuranEnc · v1.0.21-csv.1</a></li>
-  <li><!--i18n:about.quranTranslationIndonesian-->الإندونيسية · وزارة الشؤون الدينية الإندونيسية · <a href="https://quranenc.com/id/browse/indonesian_affairs" data-quran-translation-source>QuranEnc · v1.0.1-csv.1</a></li>
-<li><!--i18n:about.quranTranslation.ur-->الأردية · محمد إبراهيم جوناكري · <a href="https://quranenc.com/ur/browse/urdu_junagarhi" data-quran-translation-source>QuranEnc · v1.1.3-csv.1</a></li>
-<li><!--i18n:about.quranTranslation.bn-->البنغالية · أبو بكر محمد زكريا · <a href="https://quranenc.com/bn/browse/bengali_zakaria" data-quran-translation-source>QuranEnc · v1.1.1</a></li>
-<li><!--i18n:about.quranTranslation.fr-->الفرنسية · رشيد معاش · <a href="https://quranenc.com/fr/browse/french_rashid" data-quran-translation-source>QuranEnc · v1.0.3-csv.1</a></li>
-<li><!--i18n:about.quranTranslation.tr-->التركية · مركز رواد الترجمة · <a href="https://quranenc.com/tr/browse/turkish_rwwad" data-quran-translation-source>QuranEnc · v1.0.4-csv.1</a></li>
+  <li><span><!--i18n:about.quranTranslationEnglish-->الإنجليزية · مركز رواد الترجمة</span><a href="https://quranenc.com/en/browse/english_rwwad" data-quran-translation-source>QuranEnc · v1.0.21-csv.1</a></li>
+  <li><span><!--i18n:about.quranTranslationIndonesian-->الإندونيسية · وزارة الشؤون الدينية الإندونيسية</span><a href="https://quranenc.com/id/browse/indonesian_affairs" data-quran-translation-source>QuranEnc · v1.0.1-csv.1</a></li>
+  <li><span><!--i18n:about.quranTranslation.ur-->الأردية · محمد إبراهيم جوناكري</span><a href="https://quranenc.com/ur/browse/urdu_junagarhi" data-quran-translation-source>QuranEnc · v1.1.3-csv.1</a></li>
+  <li><span><!--i18n:about.quranTranslation.bn-->البنغالية · أبو بكر محمد زكريا</span><a href="https://quranenc.com/bn/browse/bengali_zakaria" data-quran-translation-source>QuranEnc · v1.1.1</a></li>
+  <li><span><!--i18n:about.quranTranslation.fr-->الفرنسية · رشيد معاش</span><a href="https://quranenc.com/fr/browse/french_rashid" data-quran-translation-source>QuranEnc · v1.0.3-csv.1</a></li>
+  <li><span><!--i18n:about.quranTranslation.tr-->التركية · مركز رواد الترجمة</span><a href="https://quranenc.com/tr/browse/turkish_rwwad" data-quran-translation-source>QuranEnc · v1.0.4-csv.1</a></li>
 </ul>
-<p><!--i18n:about.terms-->تسري شروط المشروع على الكود الأصلي الذي يملكه مطوره. تبقى حقوق المكتبات والخطوط والمصادر
-          الخارجية لأصحابها، وتظل رخصها وإشعاراتها واجبة الاحترام.</p><p><!--i18n:about.hadithCredit-->الأحاديث وشروحها من موسوعة الأحاديث النبوية — HadeethEnc.com، مع إبقاء نسبة الناشر
-          والمصدر وروابط الأحاديث في مواضعها. لا يُنسب محتواها العلمي إلى مطور محراب.</p><p><!--i18n:ui.1f9978c6f3599d98-->المقاطع وروابطها وصورها تخص أصحابها على يوتيوب. عرض الخلاصات ليس تملكاً للمحتوى ولا رفعاً
-          لملفات الفيديو إلى التطبيق. بيانات المدن تعتمد GeoNames مع الإسناد إلى المصدر ورخصة CC BY
-          4.0.</p><p><!--i18n:about.quranSource-->النص القرآني لروايتي حفص عن عاصم وورش عن نافع من الموارد المنشورة لدى مجمع الملك فهد
-          لطباعة المصحف الشريف. تُستخدم بيانات المواضع لتنظيم الأوراد وحدودها؛ ولا ندعي اعتماد الجهة
-          الناشرة لتجميع التطبيق وتقسيماته. قد يختلف عرض الرسم أو دقته على بعض الشاشات والأجهزة.
-          نرحب بالإبلاغ عن أي خطأ عبر قسم التبليغ لمراجعته وتصحيحه.</p></section>
+<p class="resource-note"><!--i18n:about.quranSource-->لا يُنسب المحتوى العلمي للموسوعات أو تقسيمات المصحف إلى مطوري محراب، ولا ندّعي اعتماد الجهات الناشرة لتجميع التطبيق. قد يختلف عرض الرسم أو دقته على بعض الشاشات والأجهزة، ونرحّب بالإبلاغ عن أي خطأ عبر قسم التبليغ لمراجعته وتصحيحه.</p></section>
 <section aria-labelledby="data-about-section-support" hidden="" id="data-about-section-panel-support" role="tabpanel"><h3><!--i18n:ui.43e71146e63fa71f-->ادعم استمرار محراب</h3><p><!--i18n:about.support-->الدعم الوارد من جهة مشروع محراب سيُنفق بإذن الله في تطوير هذا المشروع بالخصوص، ولن يخرج عن إطاره. الدعم اختياري تماماً، ولا يغيّر إتاحة ميزات التطبيق.</p><p><!--i18n:ui.918ad180d93b7d62-->الدعم الطوعي مشروع ومسموح إذا أُنفق فيما يرضي الله عز وجل. يمكنك دعم تطوير محراب
           واستمراره اختيارياً، دون شراء أي ميزة أو محتوى؛ التطبيق متاح للجميع دون دفع. لا يطلب محراب
           بيانات بطاقتك أو يحتفظ بها.</p><div class="project-support-options"><button class="btn btn-primary" data-project-contact="paypal" type="button"><!--i18n:ui.03fd8d971810ed66-->الدعم عبر PayPal</button><button aria-haspopup="dialog" class="btn unsupported-payment" id="btn-unsupported-card" type="button"><!--i18n:ui.58d3ed467531fa55-->الدفع بالبطاقة — غير مدعوم حالياً</button></div><p class="resource-note"><!--i18n:ui.0006422f8efee912-->يمكنك فتح بديل التحويل البنكي لعرض بيانات الحساب محلياً. وسائل PayPal المتاحة تختلف بحسب
@@ -841,13 +986,19 @@
 <script src="./report-taxonomy.js"></script><script src="./bug-report.js"></script>
 <script src="./final-polish.js"></script>
 <script src="./hadith-preview.js"></script>
-<script src="./mobile-interactions.js"></script><script src="./adhkar-data.js"></script><script src="./adhkar-ui.js"></script><script src="./lessons-ui.js"></script><script src="./custom-reminder-ui.js"></script><script src="./assets/vendor/jsQR.js"></script><script src="./local-sync-ui.js"></script><script src="./settings-refresh.js"></script><script src="./interface-language.js"></script><script src="./renderer.js"></script>
-<dialog id="channel-directory" class="location-confirm-dialog release-dialog" aria-labelledby="channel-directory-title">
-  <header><h3 id="channel-directory-title"><!--i18n:lessons.suggestedChannels-->قنوات مقترحة</h3><form method="dialog"><button class="btn btn-secondary"><!--i18n:action.close-->إغلاق</button></form></header>
+<script src="./mobile-interactions.js"></script><script src="./adhkar-data.js"></script><script src="./adhkar-ui.js"></script><script src="./lessons-ui.js"></script><script src="./custom-reminder-ui.js"></script><script src="./local-sync-ui.js"></script><script src="./settings-refresh.js"></script><script src="./interface-language.js"></script><script src="./renderer.js"></script>
+<dialog id="channel-directory" class="location-confirm-dialog release-dialog channel-manager-dialog" aria-labelledby="channel-directory-title">
+  <header><h3 id="channel-directory-title"><!--i18n:lessons.manageChannels-->إدارة القنوات</h3><form method="dialog"><button class="btn btn-secondary"><!--i18n:action.close-->إغلاق</button></form></header>
   <input id="channel-directory-query" class="input-field" type="search" aria-label="بحث في القنوات" placeholder="ابحث عن قناة">
-  <h4><!--i18n:lessons.removedChannels-->قنوات تم حذفها</h4><div id="channel-directory-removed"></div>
-  <h4><!--i18n:lessons.suggestedChannels-->قنوات مقترحة</h4><select id="channel-directory-category" class="select-field" aria-label="نوع القناة"><option value="">كافة الأنواع</option></select>
-  <div id="channel-directory-suggested"></div><p id="channel-directory-status" role="status"></p>
+  <div class="channel-directory-tabs" role="tablist" aria-label="إدارة القنوات">
+    <button type="button" role="tab" class="channel-directory-tab" id="channel-directory-tab-followed" data-channel-tab="followed" aria-selected="true" aria-controls="channel-directory-panel-followed"><span><!--i18n:lessons.followedChannels-->قنوات متابعة</span><span class="channel-tab-count" id="channel-count-followed">0</span></button>
+    <button type="button" role="tab" class="channel-directory-tab" id="channel-directory-tab-removed" data-channel-tab="removed" aria-selected="false" aria-controls="channel-directory-panel-removed"><span><!--i18n:lessons.removedChannels-->قنوات تم حذفها</span><span class="channel-tab-count" id="channel-count-removed">0</span></button>
+    <button type="button" role="tab" class="channel-directory-tab" id="channel-directory-tab-suggested" data-channel-tab="suggested" aria-selected="false" aria-controls="channel-directory-panel-suggested"><span><!--i18n:lessons.suggestedChannels-->قنوات مقترحة</span><span class="channel-tab-count" id="channel-count-suggested">0</span></button>
+  </div>
+  <section id="channel-directory-panel-followed" class="channel-directory-panel" role="tabpanel" aria-labelledby="channel-directory-tab-followed"><div id="channel-directory-followed"></div></section>
+  <section id="channel-directory-panel-removed" class="channel-directory-panel" role="tabpanel" aria-labelledby="channel-directory-tab-removed" hidden><div id="channel-directory-removed"></div></section>
+  <section id="channel-directory-panel-suggested" class="channel-directory-panel" role="tabpanel" aria-labelledby="channel-directory-tab-suggested" hidden><select id="channel-directory-category" class="select-field" aria-label="نوع القناة"><option value="">كافة الأنواع</option></select><div id="channel-directory-suggested"></div></section>
+  <p id="channel-directory-status" role="status"></p>
 </dialog>
 <dialog id="lesson-reminder-dialog" class="location-confirm-dialog release-dialog" aria-labelledby="lesson-reminder-title">
   <header><h3><!--i18n:lessons.suggested-->درس مقترح</h3><form method="dialog"><button class="btn btn-secondary"><!--i18n:action.close-->إغلاق</button></form></header>
@@ -860,12 +1011,14 @@
   </div>
   <p id="lesson-reminder-status" role="status"></p>
 </dialog><dialog id="update-highlights" class="location-confirm-dialog release-dialog" aria-labelledby="update-highlights-title">
-          <h3 id="update-highlights-title"><!--i18n:update.release103.title-->ما الجديد من 1.0.2 إلى 1.0.3؟</h3>
-          <ul>
-            <li><!--i18n:update.release103.locales-->واجهة بسبع لغات، مع إمكانية تغيير اللغة من الإعدادات.</li>
-            <li><!--i18n:update.release103.translation-->ترجمة معاني القرآن داخل المصحف مع رواية حفص عن عاصم.</li>
-            <li><!--i18n:update.release103.adhkar-->واجهة أبسط وعرض أخف للأذكار في الوضع الاقتصادي.</li>
-            <li><!--i18n:update.release103.sync-->تحسين المزامنة بين الهاتف والحاسوب، مع اختيار الجهاز الذي تبدأ منه أول مزامنة.</li>
+          <h3 id="update-highlights-title"><!--i18n:update.release104.title-->ما الجديد في هذا التحديث؟</h3>
+          <ul class="update-highlights-list">
+            <li><details><summary><!--i18n:update.release104.recitation.title-->مشغّل تلاوة متكامل للحفظ والمراجعة مع لغة أوامر تكرار ومحرر مخصّص</summary><p><!--i18n:update.release104.recitation.detail-->شغّل التلاوة ضمن حدود وردك بالآية أو السورة أو الصفحة أو الربع، مع التكرار التلقائي والوقفات والتحكم بالسرعة، ومحرر أوامر بقوالب جاهزة ودليل تفاعلي.</p></details></li>
+            <li><details><summary><!--i18n:update.release104.downloads.title-->مدير تحميل تلاوات مطوّر ببحث مباشر وحجم تطبيق أصغر بكثير</summary><p><!--i18n:update.release104.downloads.detail-->اعرض جميع السور الـ 114 منفردة لحفص وورش، وابحث عن أي سورة فوراً للتحميل أو الحذف دون اتصال، مع إزالة الحزم الصوتية المدمجة لتقليص حجم التطبيق.</p></details></li>
+            <li><details><summary><!--i18n:update.release104.nabra.title-->مساعد «نبرة» التفاعلي لخطط الحفظ والمواقيت وأحكام التجويد</summary><p><!--i18n:update.release104.nabra.detail-->صمّم خطط حفظ ومراجعة وحوّلها مباشرة إلى أوامر تكرار، واستعلم عن مواقيت الصلاة وأحكام التجويد مع خيار الربط بالنماذج المحلية أو الخارجية وتخزين آمن للمفاتيح.</p></details></li>
+            <li><details><summary><!--i18n:update.release104.prayer.title-->محرك حساب مواقيت محلي أدق وبوصلة قبلة مطوّرة</summary><p><!--i18n:update.release104.prayer.detail-->حساب شمسي محلي ومعايرة إقليمية أدق للمواقيت والتنبيهات في الهاتف والحاسوب، مع بوصلة قبلة أكثر سلاسة ودقة في الهاتف.</p></details></li>
+            <li><details><summary><!--i18n:update.release104.mushaf.title-->تحسينات واسعة للمصحف وحفظ الموضع والمزامنة بين أجهزتك</summary><p><!--i18n:update.release104.mushaf.detail-->قائمة سور أوضح بالبحث وتخطيط صفحات لحفص وورش وحفظ أدق للموضع، مع تنظيم واجهة الاقتران والمزامنة المحلية ومشاركة الموقع الدقيق بالإذن.</p></details></li>
+            <li><details><summary><!--i18n:update.release104.settings.title-->إعدادات منظّمة وأداء محسّن وإدارة قنوات الدروس بسبع لغات</summary><p><!--i18n:update.release104.settings.detail-->مركز إعدادات أوضح وأوضاع أداء محسّنة وإدارة مرنة لقنوات الدروس، مع ترجمة شاملة للواجهة والويدجت وبطاقات الحديث باللغات السبع.</p></details></li>
           </ul>
           <form method="dialog"><button class="btn btn-primary"><!--i18n:action.continue-->متابعة</button></form>
         </dialog><dialog id="custom-reminder-history" class="location-confirm-dialog release-dialog" aria-labelledby="custom-reminder-history-title">
@@ -883,24 +1036,26 @@
   <p id="custom-reminder-delete-status" role="status"></p>
   <form method="dialog"><button type="button" id="custom-reminder-confirm-delete" class="btn btn-danger"><!--i18n:action.delete-->حذف</button> <button class="btn btn-secondary"><!--i18n:action.cancel-->إلغاء</button></form>
 </dialog>
-<dialog id="adhkar-reset-dialog" class="location-confirm-dialog release-dialog" aria-labelledby="adhkar-reset-title" aria-describedby="adhkar-reset-message">
-  <form method="dialog">
-    <h3 id="adhkar-reset-title"></h3>
-    <p id="adhkar-reset-message"></p>
-    <div class="adhkar-reset-dialog-actions">
-      <button type="submit" value="cancel" class="btn btn-secondary" autofocus><!--i18n:action.cancel-->إلغاء</button>
-      <button type="submit" value="reset" class="btn btn-primary"><!--i18n:ui.d24236487d4b2c75-->تأكيد إعادة الضبط</button>
-    </div>
-  </form>
-</dialog>
 <dialog id="adhkar-source-dialog" class="location-confirm-dialog release-dialog" aria-labelledby="adhkar-source-title">
   <header><h3 id="adhkar-source-title"><!--i18n:adhkar.source-->مصدر الذكر</h3><form method="dialog"><button class="btn btn-secondary"><!--i18n:action.close-->إغلاق</button></form></header>
   <p id="adhkar-source-text"></p>
 </dialog>
-<dialog id="sync-camera-dialog" class="location-confirm-dialog release-dialog" aria-labelledby="sync-camera-title">
-  <header><h3 id="sync-camera-title"><!--i18n:sync.scanCode-->مسح رمز ربط محراب</h3><form method="dialog"><button class="btn btn-secondary"><!--i18n:action.close-->إغلاق</button></form></header>
-  <div class="sync-camera-view"><video autoplay muted playsinline></video><span class="sync-camera-guide" aria-hidden="true"></span></div>
-  <p data-sync-camera-status role="status"></p>
+<dialog id="sync-camera-dialog" class="location-confirm-dialog release-dialog sync-scanner-dialog" aria-labelledby="sync-camera-title">
+  <header class="sync-scanner-head"><h3 id="sync-camera-title"><!--i18n:sync.scanCode-->مسح رمز ربط محراب</h3><form method="dialog"><button class="sync-scanner-close" type="submit" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="sr-only"><!--i18n:action.close-->إغلاق</span></button></form></header>
+  <div class="sync-camera-view" data-scan-state="scanning">
+    <video autoplay muted playsinline></video>
+    <canvas class="sync-camera-overlay" aria-hidden="true"></canvas>
+    <div class="sync-camera-scrim" aria-hidden="true"></div>
+    <div class="sync-camera-reticle" aria-hidden="true">
+      <span class="sync-corner tl"></span>
+      <span class="sync-corner tr"></span>
+      <span class="sync-corner bl"></span>
+      <span class="sync-corner br"></span>
+      <span class="sync-scan-beam"></span>
+      <span class="sync-detected-badge"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    </div>
+    <p class="sync-camera-pill" data-sync-camera-status role="status"></p>
+  </div>
 </dialog>
 <dialog id="sync-device-dialog" class="location-confirm-dialog release-dialog" aria-labelledby="sync-device-title">
   <header><h3 id="sync-device-title"><!--i18n:sync.devices-->الأجهزة المرتبطة</h3><form method="dialog"><button class="btn btn-secondary"><!--i18n:action.close-->إغلاق</button></form></header>
@@ -912,19 +1067,21 @@
       <h2 id="quran-reader-title"><!--i18n:reader.title-->مصحف الورد</h2>
       <p id="quran-reader-range"></p>
     </div>
-    <button type="button" class="quran-reader-button" id="quran-reader-exit" autofocus><!--i18n:action.exit-->خروج</button>
   </header>
   <div class="quran-reader-scroll" id="quran-reader-scroll">
     <div class="quran-reader-tools">
-      <label for="quran-reader-surah"><!--i18n:reader.surah-->السورة
-        <select id="quran-reader-surah"></select>
-      </label>
+      <button id="quran-reader-exit" type="button" class="reader-compact-control" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v16h5m2-8h9m-4-4 4 4-4 4"/></svg><span class="sr-only"><!--i18n:action.exit-->خروج</span></button>
+      <select id="quran-reader-surah" data-native-select hidden></select>
+      <button id="quran-reader-surah-picker" type="button" class="reader-compact-control" aria-haspopup="dialog">
+        <span id="quran-reader-current-surah"><!--i18n:reader.surah-->السورة</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
       <div class="quran-reader-tools-actions"><button type="button" id="quran-reader-view-mode" class="quran-reader-button quran-reader-view-mode" disabled aria-pressed="false">
   <svg class="reader-icon-pages" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg>
   <svg class="reader-icon-vertical" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16M7 8h10M4 13h16M7 17h10M4 21h16"/></svg>
 </button>
+      <button id="quran-reader-theme-toggle" type="button" class="reader-compact-control" aria-pressed="false"><svg class="reader-theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5Z"/></svg><svg class="reader-theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span class="sr-only"><!--i18n:reader.quickTheme-->تبديل القراءة الليلية والنهارية</span></button>
       <details id="quran-reader-settings">
-        <summary><!--i18n:reader.settings-->إعدادات المصحف</summary>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4"/></svg><span class="sr-only"><!--i18n:reader.settings-->إعدادات المصحف</span></summary>
         <div class="quran-reader-settings-fields">
           <label for="quran-reader-theme"><!--i18n:settings.appearance-->المظهر
             <select id="quran-reader-theme">
@@ -932,6 +1089,10 @@
               <option value="night">قراءة ليلية</option>
               <option value="app">قالب التطبيق</option>
             </select>
+          </label>
+          <label class="quran-reader-toggle" for="quran-reader-page-frame">
+            <!--i18n:reader.pageFrame-->إطار المصحف
+            <input id="quran-reader-page-frame" type="checkbox" role="switch" checked>
           </label>
           <label for="quran-reader-riwaya"><!--i18n:ui.ef7074954241859a-->رواية القراءة
             <select id="quran-reader-riwaya">
@@ -941,12 +1102,14 @@
           </label>
           <label class="quran-reader-toggle" for="quran-reader-tajweed"><!--i18n:ui.54ce5a6f0cee219b-->
             تلوين أحكام التجويد
+            <small class="quran-reader-hafs-badge" id="quran-reader-tajweed-note"><!--i18n:reader.translationHafsOnly-->حفص فقط</small>
             <input id="quran-reader-tajweed" type="checkbox" role="switch" aria-describedby="quran-reader-tajweed-note">
           </label>
-          <p id="quran-reader-tajweed-note"></p>
+
   <label class="quran-reader-toggle" for="quran-reader-translation-enabled">
     <!--i18n:reader.translationEnabled-->عرض ترجمة الآيات
-    <input type="checkbox" role="switch" id="quran-reader-translation-enabled" disabled>
+    <small class="quran-reader-hafs-badge" id="quran-reader-translation-note"><!--i18n:reader.translationHafsOnly-->حفص فقط</small>
+    <input type="checkbox" role="switch" id="quran-reader-translation-enabled" aria-describedby="quran-reader-translation-note" disabled>
   </label>
   <label for="quran-reader-translation-language"><!--i18n:reader.translationLanguage-->لغة ترجمة الآيات
     <select id="quran-reader-translation-language" disabled>
@@ -958,7 +1121,7 @@
 <option value="tr" lang="tr" dir="auto" data-no-ui-translation>Türkçe</option>
 </select>
   </label>
-  <p id="quran-reader-translation-note" hidden><!--i18n:reader.translationHafsOnly-->ترجمة الآيات متاحة مع رواية حفص.</p>
+          <button type="button" class="quran-reader-button quran-reader-complete" id="quran-reader-complete" disabled><svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-9"/></svg><span></span></button>
         </div>
       </details>
       </div>
@@ -967,10 +1130,12 @@
     <div class="quran-reader-viewport" tabindex="-1"><div class="quran-reader-book" id="quran-reader-book"></div></div>
   </div>
   <aside id="quran-reader-translation-card" hidden></aside>
-  <div id="quran-reader-annotation" role="group" hidden>
-    <button type="button" class="quran-reader-button" id="quran-reader-annotation-save"><!--i18n:reader.saveProgressPosition-->حفظ موضع التقدم</button>
-    <button type="button" class="quran-reader-button" id="quran-reader-annotation-translation"><!--i18n:reader.showVerseTranslation-->عرض الترجمة</button>
+  <div id="quran-reader-annotation" class="quran-reader-ayah-bar" role="group" hidden>
+    <button type="button" class="quran-reader-button quran-reader-ayah-btn" id="quran-reader-annotation-save" title="حفظ موضع التقدم"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h12l3 3v15H4V3Z"/><path d="M8 3v6h8V3M8 21v-8h8v8"/></svg><span class="sr-only"><!--i18n:reader.saveProgressPosition-->حفظ موضع التقدم</span></button>
+    <button type="button" class="quran-reader-button quran-reader-ayah-btn" id="quran-reader-annotation-play" title="تشغيل هذه الآية"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span class="sr-only">تشغيل هذه الآية</span></button>
+    <button type="button" class="quran-reader-button quran-reader-ayah-btn" id="quran-reader-annotation-translation" title="عرض الترجمة"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6m-7 0 6-6 2-3M2 5h12M7 2h1m14 20-5-10-5 10m2-4h6"/></svg><span class="sr-only"><!--i18n:reader.showVerseTranslation-->عرض الترجمة</span></button>
   </div>
+
   <footer class="quran-reader-footer">
     <div id="quran-reader-legend" aria-label="دليل ألوان التجويد" hidden>
       <div id="quran-reader-legend-rules"></div>
@@ -978,23 +1143,43 @@
     <p id="quran-reader-bookmark" role="status"></p>
     <nav aria-label="صفحات الورد">
       <button type="button" class="quran-reader-button" id="quran-reader-previous"><!--i18n:action.previous-->السابق</button>
-      <span id="quran-reader-page-number" tabindex="-1"></span>
+      <span id="quran-reader-page-number" class="sr-only" tabindex="-1"></span>
+      <button id="quran-reader-find-verse" type="button" class="reader-compact-control" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l5 5M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg><span class="sr-only"><!--i18n:reader.findVerse-->البحث عن آية</span></button>
+      <button id="quran-reader-quick-save" type="button" class="reader-compact-control" ><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4Z"/></svg><span class="sr-only"><!--i18n:reader.goToSavedBookmark-->الانتقال إلى العلامة المحفوظة</span></button>
+      <button id="quran-reader-audio-toggle" type="button" class="reader-compact-control" aria-expanded="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 12 7-12 7Z"/></svg><span class="sr-only"><!--i18n:reader.audioControls-->مشغّل التلاوة</span></button>
       <button type="button" class="quran-reader-button" id="quran-reader-next"><!--i18n:action.next-->التالي</button>
-      <button type="button" class="quran-reader-button quran-reader-complete" id="quran-reader-complete" disabled><svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-9"/></svg><span></span></button>
     </nav>
+  <label class="quran-reader-zoom" for="quran-reader-vertical-size">
+    <span><!--i18n:reader.verticalTextSize-->حجم الخط</span>
+    <input id="quran-reader-vertical-size" type="range" min="90" max="125" step="5" value="100">
+  </label>
   </footer>
 </dialog>
+
+<dialog id="quran-reader-index-sheet" dir="rtl" aria-labelledby="quran-reader-index-title">
+  <header>
+    <h3 id="quran-reader-index-title"></h3>
+    <form method="dialog">
+      <button type="submit" class="reader-compact-control"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="sr-only"><!--i18n:action.close-->إغلاق</span></button>
+    </form>
+  </header>
+  <label class="sr-only" for="quran-reader-index-query"><!--i18n:action.search-->بحث</label>
+  <input id="quran-reader-index-query" type="search" autocomplete="off" enterkeyhint="search">
+  <div id="quran-reader-index-results"></div>
+</dialog>
 <dialog class="quran-reader-confirm" id="quran-reader-exit-confirmation" dir="rtl" aria-labelledby="quran-reader-confirm-title">
-  <h3 id="quran-reader-confirm-title"><!--i18n:reader.resumePrompt-->حفظ موضع المتابعة؟</h3>
-  <p><!--i18n:ui.1f06199123ae180a-->يمكنك حفظ الآية التي حددتها والمتابعة منها لاحقاً، أو الخروج دون تعديل الموضع المحفوظ.</p>
+  <div class="quran-reader-confirm-head">
+    <span class="quran-reader-confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg></span>
+    <h3 id="quran-reader-confirm-title"><!--i18n:reader.resumePrompt-->حفظ موضع المتابعة؟</h3>
+  </div>
+  <p class="quran-reader-confirm-body"><!--i18n:reader.exitWithoutNewBookmark-->لم تحفظ نقطة خلال جلسة القراءة الحالية. هل تريد الخروج دون حفظ؟</p>
   <p id="quran-reader-exit-error" role="status"></p>
-  <div>
-    <button type="button" class="quran-reader-button" id="quran-reader-stay" autofocus><!--i18n:reader.continueReading-->متابعة القراءة</button>
-    <button type="button" class="quran-reader-button" id="quran-reader-discard"><!--i18n:reader.exitWithoutSaving-->خروج دون حفظ</button>
-    <button type="button" class="quran-reader-button quran-reader-primary" id="quran-reader-save"><!--i18n:reader.saveAndExit-->حفظ وخروج</button>
+  <div class="quran-reader-confirm-actions">
+    <button type="button" class="quran-reader-button quran-reader-primary" id="quran-reader-stay" autofocus><!--i18n:reader.continueReading-->متابعة القراءة</button>
+    <button type="button" class="quran-reader-button quran-reader-confirm-secondary" id="quran-reader-discard"><!--i18n:reader.exitWithoutSaving-->خروج دون حفظ</button>
   </div>
 </dialog>
 <script src="./quran-reader-model.js"></script>
-<script src="./quran-reader.js"></script>
+<script src="./recitation-catalog.js"></script><script src="./nabra-context.js"></script><script src="./assistant-tools.js"></script><script src="./nabra-mobile-assistant.js"></script><script src="./assistant-provider-settings.js"></script><script src="./recitation.js"></script><script src="./quran-reader.js"></script>
 </body>
 </html>
